@@ -86,10 +86,87 @@
       width: 0;
       height: 0;
     }
+    /* Animated rotating glowing border effect */
+    @property --border-angle {
+      syntax: '<angle>';
+      inherits: false;
+      initial-value: 0deg;
+    }
+    @keyframes spinBorder {
+      to { --border-angle: 360deg; }
+    }
+    .glow-border-wrap {
+      padding: 2.5px;
+      border-radius: 1.65rem;
+      background: conic-gradient(
+        from var(--border-angle),
+        #1e3a8a,
+        #3b82f6,
+        #F5B400,
+        #06b6d4,
+        #3b82f6,
+        #1e3a8a
+      );
+      animation: spinBorder 4s linear infinite;
+      box-shadow: 0 0 32px -6px rgba(59, 130, 246, 0.45), 0 0 18px -6px rgba(245, 180, 0, 0.35);
+    }
+    .glow-card-wrap {
+      padding: 2px;
+      border-radius: 1.1rem;
+      background: conic-gradient(
+        from var(--border-angle),
+        #1e3a8a,
+        #3b82f6,
+        #F5B400,
+        #06b6d4,
+        #3b82f6,
+        #1e3a8a
+      );
+      animation: spinBorder 5s linear infinite;
+      box-shadow: 0 10px 24px -10px rgba(59, 130, 246, 0.35);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .glow-card-wrap:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -10px rgba(59, 130, 246, 0.5), 0 0 16px -6px rgba(245, 180, 0, 0.4);
+    }
+    /* Global Animated Glowing Border for ALL Buttons */
+    button:not(.no-glow):not([onclick*="closeModal"]):not([title="Toggle Theme"]):not([title="Decrease"]):not([title="Increase"]) {
+      position: relative;
+      z-index: 0;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:not(.no-glow):not([onclick*="closeModal"]):not([title="Toggle Theme"]):not([title="Decrease"]):not([title="Increase"])::before {
+      content: "";
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(
+        from var(--border-angle),
+        transparent 0%,
+        rgba(59, 130, 246, 0.2) 30%,
+        #3b82f6 50%,
+        #60a5fa 55%,
+        rgba(59, 130, 246, 0.2) 70%,
+        transparent 100%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: spinBorder 4.5s linear infinite;
+      pointer-events: none;
+      opacity: 0.9;
+    }
+    button:not(.no-glow):not([onclick*="closeModal"]):not([title="Toggle Theme"]):not([title="Decrease"]):not([title="Increase"]):hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 18px -4px rgba(59, 130, 246, 0.6);
+    }
     @media print {
       header, nav, footer, .no-print { display: none !important; }
       body { background: #ffffff !important; color: #000000 !important; padding: 0 !important; }
       .print-card { break-inside: avoid; border: 1px solid #cbd5e1 !important; background: #fff !important; color: #000 !important; box-shadow: none !important; }
+      .glow-card-wrap { background: none !important; padding: 0 !important; box-shadow: none !important; }
     }
   </style>
 </head>
@@ -99,7 +176,7 @@
   <header class="sticky top-0 z-30 bg-white/90 dark:bg-[#081220]/90 backdrop-blur border-b border-blue-100 dark:border-blue-900/50 no-print">
     <div class="max-w-7xl mx-auto px-4 lg:px-6 h-20 flex items-center justify-between gap-3">
       <!-- Bigger Rotating Brand Logo -->
-      <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-3.5 text-left shrink-0">
+      <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="no-glow flex items-center gap-3.5 text-left shrink-0">
         <div class="relative w-14 h-14 flex items-center justify-center">
           <div class="absolute inset-0 rounded-full border-2 border-dashed border-amber-400 logo-ring-spin"></div>
           <div class="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-600/30">
@@ -143,124 +220,126 @@
   <!-- MAIN APP CONTENT -->
   <main class="flex-1 w-full max-w-7xl mx-auto px-4 lg:px-6 pt-8 pb-12 space-y-10">
 
-    <!-- HERO & CUTOFF SEARCH CARD -->
-    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0B172A] via-[#0E1E38] to-[#081220] border border-blue-900/60 p-6 sm:p-10 shadow-2xl no-print">
-      <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-600/20 blur-3xl pointer-events-none"></div>
-      <div class="relative space-y-6">
-        <div class="max-w-2xl space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 text-[11px] font-bold uppercase tracking-wider">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="badge">Class 10th • +1 • +2 Tamil Nadu Admissions</span>
+    <!-- HERO & CUTOFF SEARCH CARD (With Animated Glowing Border) -->
+    <div class="glow-border-wrap no-print">
+      <section class="relative overflow-hidden rounded-[22px] bg-gradient-to-br from-[#0B172A] via-[#0E1E38] to-[#081220] p-6 sm:p-10">
+        <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-blue-600/20 blur-3xl pointer-events-none"></div>
+        <div class="relative space-y-6">
+          <div class="max-w-2xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 text-[11px] font-bold uppercase tracking-wider">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> <span data-i18n="badge">Class 10th • +1 • +2 Tamil Nadu Admissions</span>
+            </div>
+            <h1 class="hero-serif text-5xl sm:text-6xl lg:text-7xl text-white pb-2" data-i18n="heroTitle">
+              Find Your Best <span class="text-blue-400 italic relative inline-block">College
+                <svg class="hero-underline" viewBox="0 0 240 24" fill="none" preserveAspectRatio="none">
+                  <path d="M4 18C68 5 174 4 236 16" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+                </svg>
+              </span> Cutoff
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="heroDesc">
+              Enter your cutoff score and community to discover eligible Tamil Nadu Engineering, Medical, Arts &amp; Science, and Polytechnic colleges with instant PDF &amp; Excel downloads.
+            </p>
           </div>
-          <h1 class="hero-serif text-5xl sm:text-6xl lg:text-7xl text-white pb-2" data-i18n="heroTitle">
-            Find Your Best <span class="text-blue-400 italic relative inline-block">College
-              <svg class="hero-underline" viewBox="0 0 240 24" fill="none" preserveAspectRatio="none">
-                <path d="M4 18C68 5 174 4 236 16" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
-              </svg>
-            </span> Cutoff
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="heroDesc">
-            Enter your cutoff score and community to discover eligible Tamil Nadu Engineering, Medical, Arts &amp; Science, and Polytechnic colleges with instant PDF &amp; Excel downloads.
-          </p>
-        </div>
 
-        <!-- SEARCH FORM -->
-        <form onsubmit="handleSearch(event)" class="bg-[#081220]/80 backdrop-blur border border-blue-800/60 p-4 sm:p-5 rounded-2xl space-y-4">
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblCutoff">Your Cutoff (Out of 200)</label>
-              <div class="relative flex items-center">
-                <input id="inp-cutoff" type="number" step="0.5" min="50" max="200" value="182" required class="w-full pl-3.5 pr-16 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-bold focus:outline-none focus:border-blue-400" />
-                <div class="absolute right-1.5 flex items-center gap-1">
-                  <button type="button" onclick="stepCutoff(-0.5)" title="Decrease" class="w-7 h-7 rounded-lg bg-blue-900/60 hover:bg-blue-600 border border-blue-700/70 text-blue-200 hover:text-white flex items-center justify-center transition">
-                    <i data-lucide="minus" class="w-3.5 h-3.5"></i>
-                  </button>
-                  <button type="button" onclick="stepCutoff(0.5)" title="Increase" class="w-7 h-7 rounded-lg bg-blue-900/60 hover:bg-blue-600 border border-blue-700/70 text-blue-200 hover:text-white flex items-center justify-center transition">
-                    <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-                  </button>
+          <!-- SEARCH FORM -->
+          <form onsubmit="handleSearch(event)" class="bg-[#081220]/80 backdrop-blur border border-blue-800/60 p-4 sm:p-5 rounded-2xl space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblCutoff">Your Cutoff (Out of 200)</label>
+                <div class="relative flex items-center">
+                  <input id="inp-cutoff" type="number" step="0.5" min="50" max="200" value="182" required class="w-full pl-3.5 pr-16 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-bold focus:outline-none focus:border-blue-400" />
+                  <div class="absolute right-1.5 flex items-center gap-1">
+                    <button type="button" onclick="stepCutoff(-0.5)" title="Decrease" class="w-7 h-7 rounded-lg bg-blue-900/60 hover:bg-blue-600 border border-blue-700/70 text-blue-200 hover:text-white flex items-center justify-center transition">
+                      <i data-lucide="minus" class="w-3.5 h-3.5"></i>
+                    </button>
+                    <button type="button" onclick="stepCutoff(0.5)" title="Increase" class="w-7 h-7 rounded-lg bg-blue-900/60 hover:bg-blue-600 border border-blue-700/70 text-blue-200 hover:text-white flex items-center justify-center transition">
+                      <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                    </button>
+                  </div>
                 </div>
               </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblCommunity">Community</label>
+                <select id="inp-community" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-semibold focus:outline-none focus:border-blue-400">
+                  <option value="OC">OC (Open)</option>
+                  <option value="BC" selected>BC</option>
+                  <option value="BCM">BCM</option>
+                  <option value="MBC">MBC / DNC</option>
+                  <option value="SC">SC</option>
+                  <option value="SCA">SCA</option>
+                  <option value="ST">ST</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblStream">Stream</label>
+                <select id="inp-stream" onchange="updateCourseOptions()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-semibold focus:outline-none focus:border-blue-400">
+                  <option value="All">All Streams</option>
+                  <option value="Engineering">Engineering (TNEA)</option>
+                  <option value="Medical">Medical / Allied</option>
+                  <option value="Arts">Arts &amp; Science</option>
+                  <option value="Polytechnic">Polytechnic (10th)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblCourse">Course / Dept</label>
+                <select id="inp-course" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-semibold focus:outline-none focus:border-blue-400">
+                  <option value="All">All Courses</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblDistrict">District</label>
+                <select id="inp-district" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-semibold focus:outline-none focus:border-blue-400">
+                  <option value="All">All Districts</option>
+                  <option value="Ariyalur">Ariyalur</option>
+                  <option value="Chengalpattu">Chengalpattu</option>
+                  <option value="Chennai">Chennai</option>
+                  <option value="Coimbatore">Coimbatore</option>
+                  <option value="Cuddalore">Cuddalore</option>
+                  <option value="Dharmapuri">Dharmapuri</option>
+                  <option value="Dindigul">Dindigul</option>
+                  <option value="Erode">Erode</option>
+                  <option value="Kallakurichi">Kallakurichi</option>
+                  <option value="Kanchipuram">Kanchipuram</option>
+                  <option value="Kanyakumari">Kanyakumari</option>
+                  <option value="Karur">Karur</option>
+                  <option value="Krishnagiri">Krishnagiri</option>
+                  <option value="Madurai">Madurai</option>
+                  <option value="Mayiladuthurai">Mayiladuthurai</option>
+                  <option value="Nagapattinam">Nagapattinam</option>
+                  <option value="Namakkal">Namakkal</option>
+                  <option value="Nilgiris">Nilgiris</option>
+                  <option value="Perambalur">Perambalur</option>
+                  <option value="Pudukkottai">Pudukkottai</option>
+                  <option value="Ramanathapuram">Ramanathapuram</option>
+                  <option value="Ranipet">Ranipet</option>
+                  <option value="Salem">Salem</option>
+                  <option value="Sivaganga">Sivaganga</option>
+                  <option value="Tenkasi">Tenkasi</option>
+                  <option value="Thanjavur">Thanjavur</option>
+                  <option value="Theni">Theni</option>
+                  <option value="Thoothukudi">Thoothukudi</option>
+                  <option value="Tiruchirappalli">Tiruchirappalli (Trichy)</option>
+                  <option value="Tirunelveli">Tirunelveli</option>
+                  <option value="Tirupathur">Tirupathur</option>
+                  <option value="Tiruppur">Tiruppur</option>
+                  <option value="Tiruvallur">Tiruvallur</option>
+                  <option value="Thiruvannamalai">Thiruvannamalai</option>
+                  <option value="Tiruvarur">Tiruvarur</option>
+                  <option value="Vellore">Vellore</option>
+                  <option value="Viluppuram">Viluppuram</option>
+                  <option value="Virudhunagar">Virudhunagar</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblCommunity">Community</label>
-              <select id="inp-community" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-semibold focus:outline-none focus:border-blue-400">
-                <option value="OC">OC (Open)</option>
-                <option value="BC" selected>BC</option>
-                <option value="BCM">BCM</option>
-                <option value="MBC">MBC / DNC</option>
-                <option value="SC">SC</option>
-                <option value="SCA">SCA</option>
-                <option value="ST">ST</option>
-              </select>
+            <div class="flex justify-center pt-1">
+              <button type="submit" class="px-10 py-3 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-sm font-extrabold shadow-lg shadow-blue-600/35 flex items-center justify-center gap-2 transition hover:scale-[1.02]">
+                <i data-lucide="search" class="w-4 h-4"></i> <span data-i18n="findBtn">Find Colleges</span>
+              </button>
             </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblStream">Stream</label>
-              <select id="inp-stream" onchange="updateCourseOptions()" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-semibold focus:outline-none focus:border-blue-400">
-                <option value="All">All Streams</option>
-                <option value="Engineering">Engineering (TNEA)</option>
-                <option value="Medical">Medical / Allied</option>
-                <option value="Arts">Arts &amp; Science</option>
-                <option value="Polytechnic">Polytechnic (10th)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblCourse">Course / Dept</label>
-              <select id="inp-course" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-semibold focus:outline-none focus:border-blue-400">
-                <option value="All">All Courses</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold text-slate-300 mb-1" data-i18n="lblDistrict">District</label>
-              <select id="inp-district" class="w-full px-3.5 py-2.5 rounded-xl bg-[#0F1F38] border border-blue-800 text-white text-sm font-semibold focus:outline-none focus:border-blue-400">
-                <option value="All">All Districts</option>
-                <option value="Ariyalur">Ariyalur</option>
-                <option value="Chengalpattu">Chengalpattu</option>
-                <option value="Chennai">Chennai</option>
-                <option value="Coimbatore">Coimbatore</option>
-                <option value="Cuddalore">Cuddalore</option>
-                <option value="Dharmapuri">Dharmapuri</option>
-                <option value="Dindigul">Dindigul</option>
-                <option value="Erode">Erode</option>
-                <option value="Kallakurichi">Kallakurichi</option>
-                <option value="Kanchipuram">Kanchipuram</option>
-                <option value="Kanyakumari">Kanyakumari</option>
-                <option value="Karur">Karur</option>
-                <option value="Krishnagiri">Krishnagiri</option>
-                <option value="Madurai">Madurai</option>
-                <option value="Mayiladuthurai">Mayiladuthurai</option>
-                <option value="Nagapattinam">Nagapattinam</option>
-                <option value="Namakkal">Namakkal</option>
-                <option value="Nilgiris">Nilgiris</option>
-                <option value="Perambalur">Perambalur</option>
-                <option value="Pudukkottai">Pudukkottai</option>
-                <option value="Ramanathapuram">Ramanathapuram</option>
-                <option value="Ranipet">Ranipet</option>
-                <option value="Salem">Salem</option>
-                <option value="Sivaganga">Sivaganga</option>
-                <option value="Tenkasi">Tenkasi</option>
-                <option value="Thanjavur">Thanjavur</option>
-                <option value="Theni">Theni</option>
-                <option value="Thoothukudi">Thoothukudi</option>
-                <option value="Tiruchirappalli">Tiruchirappalli (Trichy)</option>
-                <option value="Tirunelveli">Tirunelveli</option>
-                <option value="Tirupathur">Tirupathur</option>
-                <option value="Tiruppur">Tiruppur</option>
-                <option value="Tiruvallur">Tiruvallur</option>
-                <option value="Thiruvannamalai">Thiruvannamalai</option>
-                <option value="Tiruvarur">Tiruvarur</option>
-                <option value="Vellore">Vellore</option>
-                <option value="Viluppuram">Viluppuram</option>
-                <option value="Virudhunagar">Virudhunagar</option>
-              </select>
-            </div>
-          </div>
-          <div class="flex justify-center pt-1">
-            <button type="submit" class="px-10 py-3 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-sm font-extrabold shadow-lg shadow-blue-600/35 flex items-center justify-center gap-2 transition hover:scale-[1.02]">
-              <i data-lucide="search" class="w-4 h-4"></i> <span data-i18n="findBtn">Find Colleges</span>
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
+          </form>
+        </div>
+      </section>
+    </div>
 
     <!-- RESULTS SECTION (Hidden until student submits cutoff details) -->
     <section id="results-section" class="hidden space-y-5 animate-fade-up">
@@ -285,13 +364,15 @@
         </div>
       </div>
 
-      <div id="colleges-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <div id="colleges-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
   </main>
 
   <!-- MODAL BACKDROP -->
   <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4 no-print" onclick="if(event.target===this)closeModal()">
-    <div id="modal-body" class="w-full max-w-4xl bg-white dark:bg-[#0B172A] border border-blue-200 dark:border-blue-900/70 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] overflow-y-auto animate-fade-up"></div>
+    <div class="glow-border-wrap w-full max-w-4xl animate-fade-up">
+      <div id="modal-body" class="w-full bg-white dark:bg-[#0B172A] rounded-[23px] overflow-hidden max-h-[88vh] overflow-y-auto"></div>
+    </div>
   </div>
 
   <!-- TOAST -->
@@ -333,6 +414,35 @@
       { code: 'PLY02', name: 'Govt Polytechnic College, Trichy', district: 'Trichy', stream: 'Polytechnic', type: 'Govt Diploma', fee: '₹6,000 / yr', placement: '76% • Avg ₹2.8 LPA', about: 'Leading government polytechnic offering hands-on diploma courses after Class 10th.', courses: ['Diploma Mechanical', 'EEE', 'Civil', 'ECE'], cutoffs: { OC: 150, BC: 142, BCM: 138, MBC: 136, SC: 120, SCA: 115, ST: 110 } }
     ];
 
+    const I18N = {
+      en: {
+        allColleges: 'All Colleges',
+        calc: 'Cutoff Calc',
+        badge: 'Class 10th • +1 • +2 Tamil Nadu Admissions',
+        heroTitle: 'Find Your Best <span class="text-blue-400 italic relative inline-block">College<svg class="hero-underline" viewBox="0 0 240 24" fill="none" preserveAspectRatio="none"><path d="M4 18C68 5 174 4 236 16" stroke="currentColor" stroke-width="7" stroke-linecap="round"/></svg></span> Cutoff',
+        heroDesc: 'Enter your cutoff score and community to discover eligible Tamil Nadu Engineering, Medical, Arts & Science, and Polytechnic colleges with instant PDF & Excel downloads.',
+        lblCutoff: 'Your Cutoff (Out of 200)',
+        lblCommunity: 'Community',
+        lblStream: 'Stream',
+        lblCourse: 'Course / Dept',
+        lblDistrict: 'District',
+        findBtn: 'Find Colleges'
+      },
+      ta: {
+        allColleges: 'அனைத்து கல்லூரிகள்',
+        calc: 'கட்-ஆஃப் கணிப்பு',
+        badge: '10-ஆம் வகுப்பு • +1 • +2 தமிழ்நாடு சேர்க்கை',
+        heroTitle: 'உங்களுக்கான சிறந்த <span class="text-blue-400 italic">கல்லூரியை</span> தேடுங்கள்',
+        heroDesc: 'உங்கள் கட்-ஆஃப் மதிப்பெண் மற்றும் சமூகத்தைப் பதிவு செய்து தகுதியான கல்லூரிகளை PDF & Excel வடிவில் பதிவிறக்கம் செய்யுங்கள்.',
+        lblCutoff: 'உங்கள் கட்-ஆஃப் (200-க்கு)',
+        lblCommunity: 'சமூகம் (Community)',
+        lblStream: 'பிரிவு (Stream)',
+        lblCourse: 'பாடப்பிரிவு (Course)',
+        lblDistrict: 'மாவட்டம் (District)',
+        findBtn: 'கல்லூரிகளைத் தேடு'
+      }
+    };
+
     let colleges = [];
     let currentFiltered = [];
     let activeCommunity = 'BC';
@@ -341,7 +451,6 @@
     let compareList = [];
     let calcMode = 'tnea';
 
-    // Map each stream to its relevant courses/departments
     const STREAM_COURSES = {
       All: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Robotics', 'BME', 'Chemical', 'Mechatronics', 'Metallurgy', 'MBBS', 'B.Pharm', 'Allied Health', 'Nursing', 'MLT', 'B.Sc CS', 'BCA', 'B.Com', 'BBA', 'Visual Comm', 'Economics', 'Diploma'],
       Engineering: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Robotics', 'BME', 'Chemical', 'Mechatronics', 'Metallurgy'],
@@ -599,24 +708,42 @@
           const diff = (cutoff - req).toFixed(1);
           const isSaved = compareList.includes(String(c.code));
           return `
-            <div class="print-card rounded-2xl bg-white dark:bg-[#0B172A] border border-blue-100 dark:border-blue-900/60 p-5 flex flex-col justify-between gap-4 card-lift">
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-2 text-[10px] font-bold">
-                  <span class="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 uppercase">${c.stream} • ${c.type}</span>
-                  <div class="flex items-center gap-1.5">
-                    <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Code: ${c.code}</span>
-                    <button type="button" onclick="toggleCompare('${c.code}')" title="Save to Compare" class="no-print px-2 py-1 rounded-full border ${isSaved ? 'bg-amber-400 text-slate-950 border-amber-400' : 'border-blue-200 dark:border-blue-800 text-slate-400 hover:text-amber-400'} transition">
-                      ${isSaved ? '★ Saved' : '☆ Save'}
-                    </button>
+            <div class="glow-card-wrap">
+              <div class="print-card h-full rounded-[15px] bg-white dark:bg-[#0B172A] p-5 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2 text-[10px] font-bold">
+                    <span class="px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-500/15 text-blue-700 dark:text-blue-300 uppercase">${c.stream} • ${c.type}</span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">Code: ${c.code}</span>
+                      <button type="button" onclick="toggleCompare('${c.code}')" title="Save to Compare" class="no-print px-2 py-1 rounded-full border ${isSaved ? 'bg-amber-400 text-slate-950 border-amber-400' : 'border-blue-200 dark:border-blue-800 text-slate-400 hover:text-amber-400'} transition">
+                        ${isSaved ? '★ Saved' : '☆ Save'}
+                      </button>
+                    </div>
+                  </div>
+                  <div>
+                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${c.name}</h3>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 flex items-center gap-1">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-500"></i> ${c.district}, Tamil Nadu
+                    </p>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/50">
+                      <div class="text-[10px] font-bold text-slate-400">${comm} Cutoff</div>
+                      <div class="text-sm font-black text-blue-600 dark:text-blue-400">${req} <span class="text-[10px] text-emerald-500">(+${diff})</span></div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/50">
+                      <div class="text-[10px] font-bold text-slate-400">Annual Fee</div>
+                      <div class="text-xs font-extrabold text-slate-800 dark:text-slate-100 mt-0.5">${c.fee}</div>
+                    </div>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${(c.courses || []).slice(0, 4).map(cr => `<span class="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-[#0F1F38] text-[10px] font-bold text-blue-700 dark:text-blue-300">${cr}</span>`).join('')}
                   </div>
                 </div>
-                <div class="flex flex-wrap gap-1.5 pt-1">
-                  ${(c.courses || []).slice(0, 4).map(cr => `<span class="px-2 py-0.5 rounded-md bg-blue-50 dark:bg-[#0F1F38] text-[10px] font-bold text-blue-700 dark:text-blue-300">${cr}</span>`).join('')}
-                </div>
+                <button type="button" onclick="openCollegeModal('${c.code}')" class="no-print w-full py-2.5 rounded-xl bg-blue-50 dark:bg-[#0F1F38] hover:bg-blue-600 hover:text-white border border-blue-200 dark:border-blue-800 text-xs font-extrabold text-blue-700 dark:text-blue-300 flex items-center justify-center gap-1.5 transition">
+                  View Full Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                </button>
               </div>
-              <button type="button" onclick="openCollegeModal('${c.code}')" class="no-print w-full py-2.5 rounded-xl bg-blue-50 dark:bg-[#0F1F38] hover:bg-blue-600 hover:text-white border border-blue-200 dark:border-blue-800 text-xs font-extrabold text-blue-700 dark:text-blue-300 flex items-center justify-center gap-1.5 transition">
-                View Full Details <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-              </button>
             </div>
           `;
         }).join('');
@@ -731,7 +858,6 @@
       `).join('');
     }
 
-    // CSV EXPORT HELPERS
     function exportRowsToCSV(rows, filename) {
       const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -766,47 +892,6 @@
       exportRowsToCSV(rows, `college_${c.code}.csv`);
     }
 
-    // CUTOFF CALCULATOR MODAL (+2 Engineering Formula)
-    function openCalcModal() {
-      document.getElementById('modal-body').innerHTML = `
-        <div class="px-6 py-4 border-b border-blue-100 dark:border-blue-900/60 flex items-center justify-between">
-          <div>
-            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">TNEA +2 Cutoff Calculator</h3>
-            <p class="text-xs text-slate-500">Formula: Maths + (Physics / 2) + (Chemistry / 2)</p>
-          </div>
-          <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0F1F38]"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <div class="p-6 space-y-4">
-          <div class="grid grid-cols-3 gap-3">
-            <div><label class="block text-xs font-bold mb-1">Maths (100)</label><input id="calc-m" type="number" max="100" min="0" value="95" oninput="updateCalc()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-200 dark:border-blue-800 text-sm font-bold" /></div>
-            <div><label class="block text-xs font-bold mb-1">Physics (100)</label><input id="calc-p" type="number" max="100" min="0" value="90" oninput="updateCalc()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-200 dark:border-blue-800 text-sm font-bold" /></div>
-            <div><label class="block text-xs font-bold mb-1">Chemistry (100)</label><input id="calc-c" type="number" max="100" min="0" value="88" oninput="updateCalc()" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-200 dark:border-blue-800 text-sm font-bold" /></div>
-          </div>
-          <div class="p-4 rounded-2xl bg-blue-600 text-white flex items-center justify-between">
-            <span class="text-xs font-bold uppercase">Calculated Cutoff</span>
-            <span id="calc-out" class="text-3xl font-black">184.0</span>
-          </div>
-          <button type="button" onclick="applyCalc()" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold transition">
-            Apply Cutoff &amp; Find Colleges →
-          </button>
-        </div>
-      `;
-      document.getElementById('modal-backdrop').classList.remove('hidden');
-      lucide.createIcons();
-      updateCalc();
-    }
-    function updateCalc() {
-      const m = Math.min(100, Math.max(0, +document.getElementById('calc-m').value || 0));
-      const p = Math.min(100, Math.max(0, +document.getElementById('calc-p').value || 0));
-      const c = Math.min(100, Math.max(0, +document.getElementById('calc-c').value || 0));
-      document.getElementById('calc-out').textContent = (m + p / 2 + c / 2).toFixed(1);
-    }
-    function applyCalc() {
-      document.getElementById('inp-cutoff').value = document.getElementById('calc-out').textContent;
-      closeModal();
-      handleSearch();
-    }
-    // 3-IN-1 CUTOFF CALCULATOR MODAL (TNEA Engineering, Medical/Agri, 10th Diploma)
     function openCalcModal(mode = 'tnea') {
       calcMode = mode;
       const tabCls = m => `px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition ${calcMode === m ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-[#0F1F38] text-slate-500 dark:text-slate-300'}`;
@@ -877,8 +962,12 @@
         out.textContent = (m + p / 2 + c / 2).toFixed(1);
       }
     }
+    function applyCalc() {
+      document.getElementById('inp-cutoff').value = document.getElementById('calc-out').textContent;
+      closeModal();
+      handleSearch();
+    }
 
-    // ADMIN MODAL (Login Lock, Change PIN, Bulk Excel/CSV/PDF Upload, Add/Delete Colleges)
     function openAdminModal() {
       if (!isAdminLoggedIn) {
         document.getElementById('modal-body').innerHTML = `
@@ -891,7 +980,6 @@
           </div>
           <form onsubmit="verifyAdminPin(event)" class="p-6 space-y-4">
             <div>
-              <label class="block text-xs font-bold mb-1">Enter Admin PIN (Default: 1234)</label>
               <input id="admin-pin-input" type="password" required placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-200 dark:border-blue-800 text-sm font-bold outline-none focus:border-blue-400" />
             </div>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold transition">Unlock Admin Panel</button>
@@ -1000,6 +1088,13 @@
       if (newP !== confP) return showToast('New PINs do not match!', 'error');
       setAdminPin(newP);
       showToast('Admin PIN updated successfully!');
+      openAdminModal();
+    }
+
+    function deleteCollege(code) {
+      colleges = colleges.filter(c => String(c.code) !== String(code));
+      saveColleges();
+      showToast('College removed.', 'info');
       openAdminModal();
     }
 
