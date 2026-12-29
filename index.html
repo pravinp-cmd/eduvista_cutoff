@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduVista — Tamil Nadu College Cutoff Finder</title>
+  <title>EduVista — All-India College Cutoff &amp; Admissions Guide</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -151,7 +151,7 @@
         </div>
         <div>
           <div class="text-base font-extrabold tracking-tight text-blue-600 dark:text-blue-400 leading-none">EduVista</div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">TN College Cutoff Finder</div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">All-India College Cutoff Finder</div>
         </div>
       </button>
 
@@ -168,6 +168,9 @@
         </button>
         <button type="button" onclick="openStudentHubModal('checklist')" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-50 dark:bg-[#0F1F38] hover:bg-cyan-100 dark:hover:bg-cyan-900/50 text-xs font-bold text-cyan-700 dark:text-cyan-300 whitespace-nowrap">
           <i data-lucide="compass" class="w-4 h-4"></i> Guide &amp; Docs
+        </button>
+        <button type="button" onclick="openStudentModeModal('timer')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold whitespace-nowrap">
+          <i data-lucide="book-open-check" class="w-4 h-4"></i> Student Mode
         </button>
         <button type="button" onclick="openCalcModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold whitespace-nowrap">
           <i data-lucide="calculator" class="w-4 h-4"></i> <span data-i18n="calcBtn">Cutoff Calc</span>
@@ -192,7 +195,7 @@
     <!-- HERO SECTION -->
     <section class="text-center max-w-3xl mx-auto space-y-4">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-300 text-xs font-bold">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> Tamil Nadu Cutoff &amp; Admissions Guide
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> All-India Cutoff &amp; Admissions Guide
       </div>
       <h1 id="hero-title" class="hero-serif text-4xl sm:text-5xl lg:text-6xl text-slate-900 dark:text-white">
         Find Your Best <span class="text-blue-600 dark:text-blue-400 italic relative inline-block">College
@@ -202,14 +205,32 @@
         </span> Cutoff
       </h1>
       <p data-i18n="heroSub" class="text-sm text-slate-600 dark:text-slate-300 pt-2">
-        Enter your cutoff score and community to discover eligible Tamil Nadu Engineering, Medical, Arts &amp; Science, and Polytechnic colleges.
+        Select your State, cutoff score, and community to discover eligible Engineering, Medical, Arts &amp; Science, and Polytechnic colleges across India.
       </p>
     </section>
 
     <!-- SEARCH FORM CARD (Single-color rotating blue border) -->
     <section class="no-print glow-border-wrap">
       <form onsubmit="event.preventDefault(); handleSearch();" class="rounded-[22px] bg-white dark:bg-[#0B172A] p-5 sm:p-7 space-y-5">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+          <!-- State Selector (All-India) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">State / UT</label>
+            <select id="inp-state" onchange="updateDistrictOptions(); updateCommunityOptions(); updateCourseOptions();" class="w-full h-11 px-3 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none">
+              <option value="All">All States (India)</option>
+              <option value="Tamil Nadu" selected>Tamil Nadu</option>
+              <option value="Karnataka">Karnataka</option>
+              <option value="Kerala">Kerala</option>
+              <option value="Andhra Pradesh">Andhra Pradesh</option>
+              <option value="Telangana">Telangana</option>
+              <option value="Maharashtra">Maharashtra</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Uttar Pradesh">Uttar Pradesh</option>
+              <option value="West Bengal">West Bengal</option>
+              <option value="Gujarat">Gujarat</option>
+            </select>
+          </div>
+
           <!-- Cutoff with custom stepper -->
           <div>
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Your Cutoff (Out of 200)</label>
@@ -222,7 +243,7 @@
 
           <!-- Community -->
           <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Community</label>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Community / Category</label>
             <select id="inp-community" class="w-full h-11 px-3 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none">
               <option value="OC">OC</option>
               <option value="BC" selected>BC</option>
@@ -290,11 +311,11 @@
               <option value="Thoothukudi">Thoothukudi</option>
               <option value="Trichy">Trichy</option>
               <option value="Tirunelveli">Tirunelveli</option>
-              <option value="Tirupattur">Tirupattur</option>
-              <option value="Tiruppur">Tiruppur</option>
-              <option value="Vellore">Vellore</option>
-              <option value="Viluppuram">Viluppuram</option>
-              <option value="Virudhunagar">Virudhunagar</option>
+          <!-- District / City (dynamically filtered by State) -->
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">District / City</label>
+            <select id="inp-district" class="w-full h-11 px-3 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none">
+              <option value="All">All Districts</option>
             </select>
           </div>
         </div>
@@ -359,6 +380,10 @@
       <i data-lucide="compass" class="w-5 h-5"></i>
       <span class="text-[10px] font-bold">Guide</span>
     </button>
+    <button type="button" onclick="openStudentModeModal('timer')" class="no-glow flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-violet-500">
+      <i data-lucide="book-open-check" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">Study</span>
+    </button>
     <button type="button" onclick="openCalcModal()" class="no-glow flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-amber-500">
       <i data-lucide="calculator" class="w-5 h-5"></i>
       <span class="text-[10px] font-bold">Cutoff</span>
@@ -384,6 +409,7 @@
       {
         code: '0001',
         name: 'College of Engineering, Guindy (CEG)',
+        state: 'Tamil Nadu',
         stream: 'Engineering',
         type: 'Govt / Univ',
         district: 'Chennai',
@@ -395,6 +421,7 @@
       {
         code: '2006',
         name: 'PSG College of Technology',
+        state: 'Tamil Nadu',
         stream: 'Engineering',
         type: 'Govt Aided',
         district: 'Coimbatore',
@@ -406,6 +433,7 @@
       {
         code: '3011',
         name: 'Govt College of Engineering, Srirangam',
+        state: 'Tamil Nadu',
         stream: 'Engineering',
         type: 'Govt',
         district: 'Trichy',
@@ -417,6 +445,7 @@
       {
         code: '5008',
         name: 'Thiagarajar College of Engineering',
+        state: 'Tamil Nadu',
         stream: 'Engineering',
         type: 'Govt Aided',
         district: 'Madurai',
@@ -428,6 +457,7 @@
       {
         code: 'MED01',
         name: 'Madras Medical College (MMC)',
+        state: 'Tamil Nadu',
         stream: 'Medical',
         type: 'Govt Medical',
         district: 'Chennai',
@@ -439,6 +469,7 @@
       {
         code: 'MED02',
         name: 'Stanley Medical College',
+        state: 'Tamil Nadu',
         stream: 'Medical',
         type: 'Govt Medical',
         district: 'Chennai',
@@ -450,6 +481,7 @@
       {
         code: 'ART01',
         name: 'Loyola College (Autonomous)',
+        state: 'Tamil Nadu',
         stream: 'Arts',
         type: 'Govt Aided',
         district: 'Chennai',
@@ -461,6 +493,7 @@
       {
         code: 'ART02',
         name: 'PSG College of Arts & Science',
+        state: 'Tamil Nadu',
         stream: 'Arts',
         type: 'Govt Aided',
         district: 'Coimbatore',
@@ -472,6 +505,7 @@
       {
         code: 'PLY01',
         name: 'Central Polytechnic College, Taramani',
+        state: 'Tamil Nadu',
         stream: 'Polytechnic',
         type: 'Govt Diploma',
         district: 'Chennai',
@@ -483,6 +517,7 @@
       {
         code: 'PLY02',
         name: 'Govt Polytechnic College, Trichy',
+        state: 'Tamil Nadu',
         stream: 'Polytechnic',
         type: 'Govt Diploma',
         district: 'Trichy',
@@ -490,15 +525,208 @@
         placement: '76% • Avg ₹2.8 LPA',
         courses: ['Diploma Mechanical', 'Diploma EEE', 'Diploma Civil', 'Diploma ECE'],
         cutoffs: { OC: 150, BC: 142, MBC: 136, SC: 120, ST: 110 }
+      },
+      {
+        code: 'KA001',
+        name: 'RV College of Engineering (RVCE)',
+        state: 'Karnataka',
+        stream: 'Engineering',
+        type: 'Autonomous',
+        district: 'Bengaluru',
+        fee: '₹95,000 / yr',
+        placement: '96% • Avg ₹12.4 LPA',
+        courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'],
+        cutoffs: { OC: 192, BC: 186, MBC: 180, SC: 162, ST: 148 }
+      },
+      {
+        code: 'KA002',
+        name: 'Bangalore Medical College (BMCRI)',
+        state: 'Karnataka',
+        stream: 'Medical',
+        type: 'Govt Medical',
+        district: 'Bengaluru',
+        fee: '₹59,000 / yr',
+        placement: '100% Internship • Govt/Pvt',
+        courses: ['MBBS', 'Nursing', 'Allied Health'],
+        cutoffs: { OC: 196, BC: 192, MBC: 188, SC: 174, ST: 160 }
+      },
+      {
+        code: 'KL001',
+        name: 'College of Engineering Trivandrum (CET)',
+        state: 'Kerala',
+        stream: 'Engineering',
+        type: 'Govt',
+        district: 'Thiruvananthapuram',
+        fee: '₹18,000 / yr',
+        placement: '92% • Avg ₹7.8 LPA',
+        courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'],
+        cutoffs: { OC: 190, BC: 184, MBC: 178, SC: 160, ST: 145 }
+      },
+      {
+        code: 'MH001',
+        name: 'COEP Technological University',
+        state: 'Maharashtra',
+        stream: 'Engineering',
+        type: 'Govt Univ',
+        district: 'Pune',
+        fee: '₹85,000 / yr',
+        placement: '95% • Avg ₹10.5 LPA',
+        courses: ['CSE', 'IT', 'ECE', 'Mechanical', 'Civil'],
+        cutoffs: { OC: 195, BC: 190, MBC: 185, SC: 168, ST: 152 }
+      },
+      {
+        code: 'TS001',
+        name: 'CBIT Hyderabad',
+        state: 'Telangana',
+        stream: 'Engineering',
+        type: 'Autonomous',
+        district: 'Hyderabad',
+        fee: '₹1,40,000 / yr',
+        placement: '91% • Avg ₹8.2 LPA',
+        courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'],
+        cutoffs: { OC: 188, BC: 182, MBC: 176, SC: 158, ST: 142 }
+      },
+      {
+        code: 'AP001',
+        name: 'Andhra University College of Engineering',
+        state: 'Andhra Pradesh',
+        stream: 'Engineering',
+        type: 'Govt Univ',
+        district: 'Visakhapatnam',
+        fee: '₹42,000 / yr',
+        placement: '88% • Avg ₹6.4 LPA',
+        courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'],
+        cutoffs: { OC: 184, BC: 178, MBC: 172, SC: 154, ST: 138 }
+      },
+      {
+        code: 'DL001',
+        name: 'Delhi Technological University (DTU)',
+        state: 'Delhi',
+        stream: 'Engineering',
+        type: 'Govt Univ',
+        district: 'New Delhi',
+        fee: '₹2,10,000 / yr',
+        placement: '96% • Avg ₹14.5 LPA',
+        courses: ['CSE', 'IT', 'ECE', 'Mechanical', 'Civil'],
+        cutoffs: { OC: 196, BC: 191, MBC: 186, SC: 170, ST: 155 }
       }
     ];
 
+    const STATE_DISTRICTS = {
+      'Tamil Nadu': ['Ariyalur', 'Chengalpattu', 'Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri', 'Dindigul', 'Erode', 'Kallakurichi', 'Kanchipuram', 'Kanyakumari', 'Karur', 'Krishnagiri', 'Madurai', 'Mayiladuthurai', 'Nagapattinam', 'Namakkal', 'Nilgiris', 'Perambalur', 'Pudukkottai', 'Ramanathapuram', 'Ranipet', 'Salem', 'Sivagangai', 'Tenkasi', 'Thanjavur', 'Theni', 'Thiruvallur', 'Thiruvannamalai', 'Thiruvarur', 'Thoothukudi', 'Trichy', 'Tirunelveli', 'Tirupattur', 'Tiruppur', 'Vellore', 'Viluppuram', 'Virudhunagar'],
+      'Karnataka': ['Bengaluru', 'Mysuru', 'Mangaluru', 'Hubballi-Dharwad', 'Belagavi', 'Manipal'],
+      'Kerala': ['Thiruvananthapuram', 'Kochi', 'Kozhikode', 'Thrissur', 'Kottayam'],
+      'Andhra Pradesh': ['Visakhapatnam', 'Vijayawada', 'Tirupati', 'Guntur', 'Kakinada'],
+      'Telangana': ['Hyderabad', 'Warangal', 'Nizamabad', 'Khammam'],
+      'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik', 'Aurangabad'],
+      'Delhi': ['New Delhi', 'North Delhi', 'South Delhi'],
+      'Uttar Pradesh': ['Lucknow', 'Noida', 'Kanpur', 'Varanasi', 'Prayagraj'],
+      'West Bengal': ['Kolkata', 'Kharagpur', 'Durgapur', 'Siliguri'],
+      'Gujarat': ['Ahmedabad', 'Surat', 'Vadodara', 'Gandhinagar', 'Rajkot']
+    };
+
     const STREAM_COURSES = {
-      All: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Robotics', 'Mechatronics', 'MBBS', 'B.Pharm', 'Allied Health', 'Nursing', 'MLT', 'B.Sc CS', 'BCA', 'B.Com', 'BBA', 'Visual Comm', 'Economics', 'Diploma Mechanical', 'Diploma Civil', 'Diploma EEE', 'Diploma ECE'],
+      All: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Robotics', 'Mechatronics', 'MBBS', 'B.Pharm', 'Allied Health', 'Nursing', 'MLT', 'B.Sc CS', 'B.Com', 'BCA', 'Visual Comm', 'Economics', 'BBA', 'Diploma Mechanical', 'Diploma Civil', 'Diploma EEE', 'Diploma ECE'],
       Engineering: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Robotics', 'Mechatronics'],
       Medical: ['MBBS', 'B.Pharm', 'Allied Health', 'Nursing', 'MLT'],
-      Arts: ['B.Sc CS', 'BCA', 'B.Com', 'BBA', 'Visual Comm', 'Economics'],
+      Arts: ['B.Sc CS', 'B.Com', 'BCA', 'Visual Comm', 'Economics', 'BBA'],
       Polytechnic: ['Diploma Mechanical', 'Diploma Civil', 'Diploma EEE', 'Diploma ECE']
+    };
+
+    // State-wise official Community / Reservation Categories mapped to core cutoff keys (OC, BC, MBC, SC, ST)
+    const STATE_COMMUNITIES = {
+      All: [
+        { label: 'General (UR)', key: 'OC' },
+        { label: 'EWS', key: 'OC' },
+        { label: 'OBC-NCL', key: 'BC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      'Tamil Nadu': [
+        { label: 'OC (Open)', key: 'OC' },
+        { label: 'BC', key: 'BC' },
+        { label: 'BCM (Muslim)', key: 'BC' },
+        { label: 'MBC / DNC', key: 'MBC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'SCA', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      Karnataka: [
+        { label: 'GM (General Merit)', key: 'OC' },
+        { label: 'Category 1', key: 'MBC' },
+        { label: '2A', key: 'BC' },
+        { label: '2B', key: 'BC' },
+        { label: '3A', key: 'BC' },
+        { label: '3B', key: 'BC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      Kerala: [
+        { label: 'SM (State Merit)', key: 'OC' },
+        { label: 'EZ (Ezhava)', key: 'BC' },
+        { label: 'MU (Muslim)', key: 'BC' },
+        { label: 'BH (Backward Hindu)', key: 'MBC' },
+        { label: 'LA (Latin Catholic)', key: 'MBC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      'Andhra Pradesh': [
+        { label: 'OC (Open)', key: 'OC' },
+        { label: 'BC-A', key: 'BC' },
+        { label: 'BC-B', key: 'BC' },
+        { label: 'BC-C', key: 'BC' },
+        { label: 'BC-D', key: 'MBC' },
+        { label: 'BC-E', key: 'MBC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      Telangana: [
+        { label: 'OC (Open)', key: 'OC' },
+        { label: 'BC-A', key: 'BC' },
+        { label: 'BC-B', key: 'BC' },
+        { label: 'BC-C', key: 'BC' },
+        { label: 'BC-D', key: 'MBC' },
+        { label: 'BC-E', key: 'MBC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      Maharashtra: [
+        { label: 'OPEN (General)', key: 'OC' },
+        { label: 'EWS', key: 'OC' },
+        { label: 'OBC', key: 'BC' },
+        { label: 'SEBC', key: 'BC' },
+        { label: 'NT-B / NT-C / NT-D', key: 'MBC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      Delhi: [
+        { label: 'GEN (Delhi / Outside)', key: 'OC' },
+        { label: 'EWS', key: 'OC' },
+        { label: 'OBC (NCL)', key: 'BC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      'Uttar Pradesh': [
+        { label: 'OPEN (General)', key: 'OC' },
+        { label: 'EWS', key: 'OC' },
+        { label: 'OBC (NCL)', key: 'BC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      'West Bengal': [
+        { label: 'General (UR)', key: 'OC' },
+        { label: 'OBC-A', key: 'BC' },
+        { label: 'OBC-B', key: 'MBC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ],
+      Gujarat: [
+        { label: 'General (Open)', key: 'OC' },
+        { label: 'EWS', key: 'OC' },
+        { label: 'SEBC (OBC)', key: 'BC' },
+        { label: 'SC', key: 'SC' },
+        { label: 'ST', key: 'ST' }
+      ]
     };
 
     const I18N = {
@@ -545,6 +773,21 @@
     let adminPin = '1234';
     let calcMode = 'eng';
     let docChecklistState = {};
+    let studyLogs = [];
+    let studyNotes = [];
+    let studyTodos = [];
+    let studyTimetable = [];
+    let studyTests = [];
+    let timerInterval = null;
+    let timerSeconds = 25 * 60;
+    let timerRunning = false;
+    let timerPhase = 'focus'; // 'focus' or 'break'
+    let autoBreakEnabled = true;
+    let focusMins = 25;
+    let breakMins = 5;
+    let alarmTime = '';
+    let lastAlarmTriggered = '';
+    let aiMode = 'explain';
 
     try {
       const saved = localStorage.getItem('eduvista_colleges');
@@ -552,27 +795,27 @@
     } catch (e) { colleges = [...DEFAULT_COLLEGES]; }
 
     try {
-      const savedPin = localStorage.getItem('eduvista_admin_pin');
-      if (savedPin) adminPin = savedPin;
+      studyLogs = JSON.parse(localStorage.getItem('eduvista_study_logs') || '[]');
+      studyNotes = JSON.parse(localStorage.getItem('eduvista_study_notes') || '[]');
+      studyTodos = JSON.parse(localStorage.getItem('eduvista_study_todos') || '[]');
+      studyTimetable = JSON.parse(localStorage.getItem('eduvista_study_timetable') || '[]');
+      studyTests = JSON.parse(localStorage.getItem('eduvista_study_tests') || '[]');
+      alarmTime = localStorage.getItem('eduvista_study_alarm') || '';
     } catch (e) {}
 
-    try {
-      docChecklistState = JSON.parse(localStorage.getItem('eduvista_docs') || '{}');
-    } catch (e) {}
-
-    try {
-      const savedLinks = localStorage.getItem('eduvista_official_links');
-      officialLinks = savedLinks ? JSON.parse(savedLinks) : DEFAULT_OFFICIAL_LINKS.map(l => ({ ...l }));
-    } catch (e) { officialLinks = DEFAULT_OFFICIAL_LINKS.map(l => ({ ...l })); }
-
-    function showToast(msg, type = 'success') {
-      const box = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      const cls = type === 'error' ? 'bg-red-600' : (type === 'info' ? 'bg-slate-800' : 'bg-emerald-600');
-      el.className = `px-4 py-2.5 rounded-xl text-xs font-bold text-white shadow-lg ${cls}`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
+    // Default sample timetable & test priorities for first-time users
+    if (!studyTimetable.length) {
+      studyTimetable = [
+        { id: 1, day: 'Monday', time: '06:00 - 07:30', subject: 'Maths', topic: 'Calculus Practice' },
+        { id: 2, day: 'Monday', time: '18:00 - 19:30', subject: 'Physics', topic: 'Electrostatics' },
+        { id: 3, day: 'Tuesday', time: '06:00 - 07:30', subject: 'Chemistry', topic: 'Organic Reactions' }
+      ];
+    }
+    if (!studyTests.length) {
+      studyTests = [
+        { id: 1, subject: 'Maths Unit Test', date: new Date().toISOString().slice(0, 10), priority: 'High', done: false },
+        { id: 2, subject: 'Physics Lab Viva', date: new Date().toISOString().slice(0, 10), priority: 'Medium', done: false }
+      ];
     }
 
     function toggleTheme() {
@@ -597,14 +840,40 @@
     }
 
     function updateCourseOptions() {
+      const st = document.getElementById('inp-state')?.value || 'All';
       const stream = document.getElementById('inp-stream').value;
       const select = document.getElementById('inp-course');
-      const list = STREAM_COURSES[stream] || STREAM_COURSES.All;
-      select.innerHTML = `<option value="All">All Courses</option>` + list.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (!select) return;
+
+      // Filter colleges by selected State and Stream to show relevant courses/departments
+      const stateColleges = colleges.filter(c => {
+        const colState = c.state || 'Tamil Nadu';
+        const matchState = st === 'All' || colState.toLowerCase() === st.toLowerCase();
+        const matchStream = stream === 'All' || c.stream.toLowerCase() === stream.toLowerCase();
+        return matchState && matchStream;
+      });
+
+      const dynamicCourses = [...new Set(stateColleges.flatMap(c => c.courses || []))].sort();
+      const list = dynamicCourses.length ? dynamicCourses : (STREAM_COURSES[stream] || STREAM_COURSES.All);
+      select.innerHTML = `<option value="All">All Courses / Depts</option>` + list.map(c => `<option value="${c}">${c}</option>`).join('');
     }
 
-    function closeModal() {
-      document.getElementById('modal-backdrop').classList.add('hidden');
+    function updateDistrictOptions() {
+      const st = document.getElementById('inp-state')?.value || 'All';
+      const select = document.getElementById('inp-district');
+      if (!select) return;
+      const list = st === 'All'
+        ? [...new Set(Object.values(STATE_DISTRICTS).flat())].sort()
+        : (STATE_DISTRICTS[st] || []);
+      select.innerHTML = `<option value="All">All Districts / Cities</option>` + list.map(d => `<option value="${d}">${d}</option>`).join('');
+    }
+
+    function updateCommunityOptions() {
+      const st = document.getElementById('inp-state')?.value || 'All';
+      const select = document.getElementById('inp-community');
+      if (!select) return;
+      const list = STATE_COMMUNITIES[st] || STATE_COMMUNITIES.All;
+      select.innerHTML = list.map((item, idx) => `<option value="${item.key}" data-label="${item.label}" ${idx === 1 ? 'selected' : ''}>${item.label}</option>`).join('');
     }
 
     function updateCompareBadges() {
@@ -632,8 +901,11 @@
     }
 
     function handleSearch() {
+      const stateFilter = document.getElementById('inp-state')?.value || 'All';
       const cutoff = parseFloat(document.getElementById('inp-cutoff').value) || 0;
-      const comm = document.getElementById('inp-community').value;
+      const commSelect = document.getElementById('inp-community');
+      const comm = commSelect?.value || 'BC';
+      const commLabel = commSelect?.options?.[commSelect.selectedIndex]?.text || comm;
       const stream = document.getElementById('inp-stream').value;
       const course = document.getElementById('inp-course')?.value || 'All';
       const district = document.getElementById('inp-district').value;
@@ -646,11 +918,13 @@
 
       currentFiltered = colleges.filter(c => {
         const req = Number(c.cutoffs?.[comm] ?? 0);
+        const colState = c.state || 'Tamil Nadu';
+        const matchState = stateFilter === 'All' || colState.toLowerCase() === stateFilter.toLowerCase();
         const matchScore = cutoff >= req;
         const matchStream = stream === 'All' || c.stream.toLowerCase() === stream.toLowerCase();
         const matchCourse = course === 'All' || (c.courses || []).some(cr => cr.toLowerCase().includes(course.toLowerCase()));
         const matchDist = district === 'All' || c.district.toLowerCase() === district.toLowerCase();
-        return matchScore && matchStream && matchCourse && matchDist;
+        return matchState && matchScore && matchStream && matchCourse && matchDist;
       }).sort((a, b) => {
         if (sortBy === 'fee-asc') return parseFee(a.fee) - parseFee(b.fee);
         if (sortBy === 'placement-desc') return parsePlacement(b.placement) - parsePlacement(a.placement);
@@ -660,8 +934,7 @@
       const sec = document.getElementById('results-section');
       sec.classList.remove('hidden');
       document.getElementById('results-heading').textContent = `Eligible Colleges (${currentFiltered.length})`;
-      document.getElementById('results-sub').textContent = `Cutoff: ${cutoff} • Community: ${comm} • Stream: ${stream} • Course: ${course} • District: ${district}${isGovtQuota ? ' • 7.5% Govt School Quota ON' : ''}`;
-
+      document.getElementById('results-sub').textContent = `State: ${stateFilter} • Cutoff: ${cutoff} • Community: ${commLabel} • Stream: ${stream} • Course: ${course} • District: ${district}${isGovtQuota ? ' • 7.5% Govt School Quota ON' : ''}`;
       const grid = document.getElementById('colleges-grid');
       if (!currentFiltered.length) {
         grid.innerHTML = `<div class="col-span-full py-12 text-center rounded-2xl border border-dashed border-blue-800/60 text-slate-400 text-sm">No matching colleges found for these filters. Try lowering your cutoff or selecting "All Districts / All Courses".</div>`;
@@ -686,7 +959,7 @@
                   </div>
                   <h3 class="text-base font-extrabold leading-snug">${c.name}</h3>
                   <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-500"></i> ${c.district} • <span class="font-bold text-slate-700 dark:text-slate-200">${c.fee}</span>
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-blue-500"></i> ${c.district}${c.state ? `, ${c.state}` : ''} • <span class="font-bold text-slate-700 dark:text-slate-200">${c.fee}</span>
                   </div>
                   <div class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">${c.placement}</div>
                   <div class="flex flex-wrap gap-1.5 pt-1">
@@ -1079,6 +1352,9 @@
           <form onsubmit="addSingleCollege(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
             <input id="ad-code" required placeholder="Code (e.g. 1234)" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
             <input id="ad-name" required placeholder="College Name" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] sm:col-span-2" />
+            <select id="ad-state" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]">
+              <option>Tamil Nadu</option><option>Karnataka</option><option>Kerala</option><option>Andhra Pradesh</option><option>Telangana</option><option>Maharashtra</option><option>Delhi</option><option>Uttar Pradesh</option><option>West Bengal</option><option>Gujarat</option>
+            </select>
             <select id="ad-stream" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]">
               <option>Engineering</option><option>Medical</option><option>Arts</option><option>Polytechnic</option>
             </select>
@@ -1086,8 +1362,33 @@
             <input id="ad-fee" required placeholder="Fee (e.g. ₹40,000 / yr)" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
             <input id="ad-oc" type="number" required placeholder="OC Cutoff" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
             <input id="ad-bc" type="number" required placeholder="BC Cutoff" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
-            <button type="submit" class="py-2 rounded-xl bg-blue-600 text-white font-extrabold">+ Add College</button>
+            <button type="submit" class="py-2 rounded-xl bg-blue-600 text-white font-extrabold sm:col-span-3">+ Add College</button>
           </form>
+
+          <!-- Automatic All-State Upload & Yearly Auto-Update -->
+          <div class="p-4 rounded-2xl bg-blue-500/10 border border-blue-500/30 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-sm font-extrabold text-blue-400">Auto-Upload &amp; Yearly Auto-Update (All States)</h4>
+                <p class="text-[11px] text-slate-400">Last synced year: <b id="auto-sync-year-label">${localStorage.getItem('eduvista_last_sync_year') || new Date().getFullYear()}</b> • Total colleges: <b>${colleges.length}</b></p>
+              </div>
+              <label class="inline-flex items-center gap-2 font-bold text-emerald-400 cursor-pointer">
+                <input id="auto-yearly-toggle" type="checkbox" ${localStorage.getItem('eduvista_auto_yearly') !== 'false' ? 'checked' : ''} onchange="localStorage.setItem('eduvista_auto_yearly', this.checked)" class="w-4 h-4 accent-emerald-500 rounded" />
+                Auto-Update Every Year
+              </label>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <input id="auto-sync-url" type="url" value="${(localStorage.getItem('eduvista_sync_url') || '').replace(/"/g, '&quot;')}" placeholder="https://your-site.com/all_india_colleges.json" class="flex-1 min-w-[200px] px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-[#0B172A]" />
+              <button type="button" onclick="syncCollegesFromUrl()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold">Sync Now</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <label class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold cursor-pointer">
+                Upload Bulk JSON / CSV
+                <input type="file" accept=".json,.csv" onchange="handleBulkCollegeUpload(event)" class="hidden" />
+              </label>
+              <button type="button" onclick="downloadSampleCollegeJson()" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold">Download Sample JSON</button>
+            </div>
+          </div>
 
           <form onsubmit="updateAdminPin(event)" class="flex flex-wrap gap-2 pt-3 border-t border-blue-900/40 text-xs">
             <input id="new-pin-input" type="password" required placeholder="New Admin PIN" class="flex-1 px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
@@ -1164,6 +1465,7 @@
       colleges.unshift({
         code: document.getElementById('ad-code').value.trim(),
         name: document.getElementById('ad-name').value.trim(),
+        state: document.getElementById('ad-state')?.value || 'Tamil Nadu',
         stream: document.getElementById('ad-stream').value,
         type: 'Private / Aided',
         district: document.getElementById('ad-dist').value.trim(),
@@ -1176,6 +1478,98 @@
       showToast('College added!');
       openAdminModal();
       handleSearch();
+    }
+
+    async function syncCollegesFromUrl(silent = false) {
+      const urlInput = document.getElementById('auto-sync-url');
+      const url = (urlInput ? urlInput.value.trim() : (localStorage.getItem('eduvista_sync_url') || '')).trim();
+      if (!url) {
+        if (!silent) showToast('Enter a valid JSON feed URL first.', 'error');
+        return;
+      }
+      try { localStorage.setItem('eduvista_sync_url', url); } catch (e) {}
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('Network error');
+        const data = await res.json();
+        if (!Array.isArray(data) || !data.length) throw new Error('Invalid format');
+        colleges = data;
+        const yr = String(new Date().getFullYear());
+        localStorage.setItem('eduvista_colleges', JSON.stringify(colleges));
+        localStorage.setItem('eduvista_last_sync_year', yr);
+        if (!silent) {
+          showToast(`Auto-synced ${colleges.length} colleges for ${yr}!`);
+          openAdminModal();
+        }
+        handleSearch();
+      } catch (err) {
+        if (!silent) showToast('Could not fetch JSON URL. Check CORS or file format.', 'error');
+      }
+    }
+
+    function handleBulkCollegeUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const text = String(e.target.result || '').trim();
+          let imported = [];
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const parsed = JSON.parse(text);
+            if (!Array.isArray(parsed)) throw new Error('JSON must be an array');
+            imported = parsed;
+          } else {
+            const lines = text.split(/\r?\n/).filter(Boolean);
+            for (let i = 1; i < lines.length; i++) {
+              const cols = lines[i].split(',').map(s => s.replace(/^"|"$/g, '').trim());
+              if (cols.length < 6) continue;
+              imported.push({
+                code: cols[0],
+                name: cols[1],
+                state: cols[2] || 'Tamil Nadu',
+                stream: cols[3] || 'Engineering',
+                type: cols[4] || 'Private / Aided',
+                district: cols[5] || 'Chennai',
+                fee: cols[6] || '₹45,000 / yr',
+                placement: cols[7] || '85% • Avg ₹4.5 LPA',
+                courses: (cols[8] || 'CSE|ECE').split('|').map(x => x.trim()),
+                cutoffs: {
+                  OC: Number(cols[9]) || 180,
+                  BC: Number(cols[10]) || 175,
+                  MBC: Number(cols[11]) || 170,
+                  SC: Number(cols[12]) || 155,
+                  ST: Number(cols[13]) || 140
+                }
+              });
+            }
+          }
+          if (!imported.length) throw new Error('No records found');
+          const map = new Map(colleges.map(c => [String(c.code), c]));
+          imported.forEach(c => { if (c.code && c.name) map.set(String(c.code), c); });
+          colleges = Array.from(map.values());
+          const yr = String(new Date().getFullYear());
+          localStorage.setItem('eduvista_colleges', JSON.stringify(colleges));
+          localStorage.setItem('eduvista_last_sync_year', yr);
+          showToast(`Imported ${imported.length} colleges (${colleges.length} total)!`);
+          openAdminModal();
+          handleSearch();
+        } catch (err) {
+          showToast('Invalid JSON/CSV format. Use the Sample JSON template.', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function downloadSampleCollegeJson() {
+      const sample = [DEFAULT_COLLEGES[0], DEFAULT_COLLEGES[10]];
+      const blob = new Blob([JSON.stringify(sample, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'all_india_colleges_template.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('Sample JSON template downloaded!');
     }
 
     function deleteCollege(code) {
@@ -1232,8 +1626,533 @@
       openAdminModal();
     }
 
+    // ==================== STUDENT MODE (TIMER, ALARM, TIMESHEET, NOTES, TASKS) ====================
+    function playAlarmSound() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(880, ctx.currentTime);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 900);
+      } catch (e) {}
+    }
+
+    setInterval(() => {
+      if (!alarmTime) return;
+      const now = new Date();
+      const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+      const key = now.toDateString() + ' ' + hhmm;
+      if (hhmm === alarmTime && lastAlarmTriggered !== key) {
+        lastAlarmTriggered = key;
+        playAlarmSound();
+        showToast(`Study Alarm! It's ${alarmTime} — time to study!`, 'info');
+      }
+    }, 10000);
+
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleStudyTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+      } else {
+        timerRunning = true;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            const el = document.getElementById('sm-timer-display');
+            if (el) el.textContent = formatTimer(timerSeconds);
+          } else {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            playAlarmSound();
+            if (autoBreakEnabled) {
+              if (timerPhase === 'focus') {
+                timerPhase = 'break';
+                timerSeconds = breakMins * 60;
+                showToast(`Focus done! Auto Break started (${breakMins}m).`, 'info');
+              } else {
+                timerPhase = 'focus';
+                timerSeconds = focusMins * 60;
+                showToast(`Break over! Back to Focus (${focusMins}m).`, 'success');
+              }
+              const disp = document.getElementById('sm-timer-display');
+              const phaseEl = document.getElementById('sm-timer-phase');
+              if (disp) disp.textContent = formatTimer(timerSeconds);
+              if (phaseEl) phaseEl.textContent = timerPhase === 'focus' ? 'Focus Mode' : 'Break Mode';
+              toggleStudyTimer();
+              return;
+            }
+            showToast('Study session complete! Take a short break.', 'success');
+            const btn = document.getElementById('sm-timer-btn');
+            if (btn) btn.textContent = 'Start';
+          }
+        }, 1000);
+      }
+      const btn = document.getElementById('sm-timer-btn');
+      if (btn) btn.textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function setTimerPreset(mins, bMins = 5) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerPhase = 'focus';
+      focusMins = mins;
+      breakMins = bMins;
+      timerSeconds = mins * 60;
+      const el = document.getElementById('sm-timer-display');
+      const phaseEl = document.getElementById('sm-timer-phase');
+      if (el) el.textContent = formatTimer(timerSeconds);
+      if (phaseEl) phaseEl.textContent = 'Focus Mode';
+      const btn = document.getElementById('sm-timer-btn');
+      if (btn) btn.textContent = 'Start';
+    }
+
+    function toggleAutoBreak() {
+      autoBreakEnabled = !autoBreakEnabled;
+      showToast(autoBreakEnabled ? 'Automatic Break-Time Mode ON' : 'Automatic Break-Time Mode OFF', 'info');
+      openStudentModeModal('timer');
+    }
+
+    function addTimetableSlot(e) {
+      e.preventDefault();
+      const day = document.getElementById('sm-tt-day').value;
+      const time = document.getElementById('sm-tt-time').value.trim();
+      const subject = document.getElementById('sm-tt-sub').value.trim();
+      const topic = document.getElementById('sm-tt-topic').value.trim();
+      if (!time || !subject) return;
+      studyTimetable.push({ id: Date.now(), day, time, subject, topic: topic || 'Self Study' });
+      try { localStorage.setItem('eduvista_study_timetable', JSON.stringify(studyTimetable)); } catch (err) {}
+      showToast('Timetable slot added!');
+      openStudentModeModal('timetable');
+    }
+
+    function deleteTimetableSlot(id) {
+      studyTimetable = studyTimetable.filter(x => x.id !== id);
+      try { localStorage.setItem('eduvista_study_timetable', JSON.stringify(studyTimetable)); } catch (err) {}
+      openStudentModeModal('timetable');
+    }
+
+    function addTestPriority(e) {
+      e.preventDefault();
+      const subject = document.getElementById('sm-test-sub').value.trim();
+      const date = document.getElementById('sm-test-date').value;
+      const priority = document.getElementById('sm-test-prio').value;
+      if (!subject) return;
+      studyTests.unshift({ id: Date.now(), subject, date, priority, done: false });
+      try { localStorage.setItem('eduvista_study_tests', JSON.stringify(studyTests)); } catch (err) {}
+      showToast('Test priority added!');
+      openStudentModeModal('tests');
+    }
+
+    function toggleTestDone(id) {
+      const t = studyTests.find(x => x.id === id);
+      if (t) t.done = !t.done;
+      try { localStorage.setItem('eduvista_study_tests', JSON.stringify(studyTests)); } catch (err) {}
+      openStudentModeModal('tests');
+    }
+
+    function deleteTestPriority(id) {
+      studyTests = studyTests.filter(x => x.id !== id);
+      try { localStorage.setItem('eduvista_study_tests', JSON.stringify(studyTests)); } catch (err) {}
+      openStudentModeModal('tests');
+    }
+
+    function buildStudentModeSummary() {
+      const todayStr = new Date().toLocaleDateString();
+      const totalMins = studyLogs.reduce((a, b) => a + (Number(b.mins) || 0), 0);
+      const doneTasks = studyTodos.filter(t => t.done).length;
+      const pendingTests = studyTests.filter(t => !t.done);
+      return [
+        `EduVista Student Mode Summary (${todayStr})`,
+        `========================================`,
+        `Total Study Time: ${(totalMins / 60).toFixed(1)} hrs (${totalMins} mins)`,
+        `Tasks Done: ${doneTasks}/${studyTodos.length}`,
+        `Pending Tests: ${pendingTests.length}`,
+        ``,
+        `--- Today's Test Priorities ---`,
+        ...(pendingTests.length ? pendingTests.map(t => `- [${t.priority}] ${t.subject} (${t.date})`) : ['- None']),
+        ``,
+        `--- Timetable ---`,
+        ...(studyTimetable.length ? studyTimetable.map(s => `- ${s.day} ${s.time}: ${s.subject} (${s.topic})`) : ['- None']),
+        ``,
+        `--- Recent Timesheet ---`,
+        ...(studyLogs.slice(0, 10).map(l => `- ${l.date} | ${l.subject}: ${l.mins}m (${l.topic})`)),
+        ``,
+        `--- Quick Notes ---`,
+        ...(studyNotes.length ? studyNotes.map(n => `- ${n.title}: ${n.body}`) : ['- None'])
+      ].join('\n');
+    }
+
+    function downloadStudentModeReport() {
+      const summary = buildStudentModeSummary();
+      const blob = new Blob([summary], { type: 'text/plain;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `eduvista_student_summary_${new Date().toISOString().slice(0, 10)}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Study summary downloaded!');
+    }
+
+    function shareStudentModeWhatsApp() {
+      const summary = buildStudentModeSummary();
+      window.open(`https://wa.me/?text=${encodeURIComponent(summary)}`, '_blank');
+    }
+
+    function copyStudentModeSummary() {
+      const summary = buildStudentModeSummary();
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast('Study summary copied to clipboard!');
+    }
+
+    async function runAiStudyMode(e) {
+      e.preventDefault();
+      const promptInput = document.getElementById('sm-ai-prompt')?.value.trim();
+      const out = document.getElementById('sm-ai-output');
+      if (!promptInput || !out) return;
+
+      const modePrompts = {
+        explain: `Explain this topic simply for a Tamil Nadu school/college student with bullet points: ${promptInput}`,
+        quiz: `Create 3 short practice quiz questions (with answers) for: ${promptInput}`,
+        formulas: `List the key formulas, definitions, or rules to remember for: ${promptInput}`,
+        plan: `Give a concise 3-step revision plan for mastering: ${promptInput}`
+      };
+
+      out.textContent = 'Thinking...';
+      try {
+        const apiKey = '';
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: modePrompts[aiMode] || promptInput }] }]
+          })
+        });
+        const result = await response.json();
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+        out.textContent = text || 'Could not generate a response right now. Please try again.';
+      } catch (err) {
+        out.textContent = `AI Mode (${aiMode}): Unable to connect right now. Check your internet connection or API configuration.`;
+      }
+    }
+    function openStudentModeModal(tab = 'dashboard') {
+      const tabCls = t => `px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap ${tab === t ? 'bg-violet-600 text-white' : 'bg-slate-100 dark:bg-[#0F1F38] text-slate-500 dark:text-slate-300'}`;
+      let content = '';
+
+      if (tab === 'dashboard') {
+        const todayStr = new Date().toLocaleDateString();
+        const todayMins = studyLogs.filter(l => l.date === todayStr).reduce((a, b) => a + (Number(b.mins) || 0), 0);
+        const totalMins = studyLogs.reduce((a, b) => a + (Number(b.mins) || 0), 0);
+        const doneTasks = studyTodos.filter(t => t.done).length;
+        const highTests = studyTests.filter(t => !t.done && t.priority === 'High').length;
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const barVals = [45, 75, 60, 90, 50, 80, Math.min(100, Math.max(15, todayMins))];
+
+        content = `
+          <div class="space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+              <div class="p-3.5 rounded-2xl bg-violet-500/10 border border-violet-500/30">
+                <div class="text-[10px] font-bold text-violet-400 uppercase">Today</div>
+                <div class="text-xl font-extrabold text-violet-300 tabular-nums">${todayMins}m</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-blue-500/10 border border-blue-500/30">
+                <div class="text-[10px] font-bold text-blue-400 uppercase">Total Logged</div>
+                <div class="text-xl font-extrabold text-blue-300 tabular-nums">${(totalMins / 60).toFixed(1)}h</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30">
+                <div class="text-[10px] font-bold text-emerald-400 uppercase">Tasks Done</div>
+                <div class="text-xl font-extrabold text-emerald-300 tabular-nums">${doneTasks}/${studyTodos.length}</div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30">
+                <div class="text-[10px] font-bold text-amber-400 uppercase">High Tests</div>
+                <div class="text-xl font-extrabold text-amber-300 tabular-nums">${highTests}</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/40 space-y-3">
+              <div class="text-xs font-extrabold text-blue-400">7-Day Study Activity Overview</div>
+              <div class="flex items-end justify-between gap-2 h-28 pt-2">
+                ${days.map((d, i) => `
+                  <div class="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+                    <div class="w-full max-w-[32px] rounded-t-lg bg-gradient-to-t from-violet-600 to-blue-400" style="height:${barVals[i]}%"></div>
+                    <span class="text-[10px] font-bold text-slate-400">${d}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/40 space-y-1.5">
+                <div class="font-extrabold text-amber-400">Today's Test Priorities</div>
+                ${studyTests.filter(t => !t.done).slice(0, 3).map(t => `
+                  <div class="flex items-center justify-between">
+                    <span class="truncate font-semibold">${t.subject}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold ${t.priority === 'High' ? 'bg-rose-500/20 text-rose-400' : 'bg-amber-500/20 text-amber-400'}">${t.priority}</span>
+                  </div>
+                `).join('') || `<div class="text-slate-400">No pending tests!</div>`}
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/40 space-y-1.5">
+                <div class="font-extrabold text-emerald-400">Recent Activity</div>
+                ${studyLogs.slice(0, 3).map(l => `
+                  <div class="flex items-center justify-between">
+                    <span class="truncate">${l.subject} — ${l.topic}</span>
+                    <span class="font-bold text-violet-400">${l.mins}m</span>
+                  </div>
+                `).join('') || `<div class="text-slate-400">Log a session in Timesheet!</div>`}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'timer') {
+        content = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#0F1F38] border border-violet-500/30 text-center space-y-4">
+              <div class="flex items-center justify-between">
+                <span id="sm-timer-phase" class="text-xs font-extrabold uppercase tracking-wider ${timerPhase === 'focus' ? 'text-violet-400' : 'text-emerald-400'}">${timerPhase === 'focus' ? 'Focus Mode' : 'Break Mode'}</span>
+                <button type="button" onclick="toggleAutoBreak()" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${autoBreakEnabled ? 'bg-emerald-500/20 text-emerald-400' : 'bg-slate-200 dark:bg-slate-800 text-slate-400'}">
+                  Auto Break: ${autoBreakEnabled ? 'ON' : 'OFF'}
+                </button>
+              </div>
+              <div id="sm-timer-display" class="text-5xl font-extrabold tabular-nums text-slate-900 dark:text-white">${formatTimer(timerSeconds)}</div>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button type="button" onclick="setTimerPreset(15, 3)" class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">15m / 3m</button>
+                <button type="button" onclick="setTimerPreset(25, 5)" class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">25m / 5m</button>
+                <button type="button" onclick="setTimerPreset(45, 10)" class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">45m / 10m</button>
+                <button type="button" onclick="setTimerPreset(60, 15)" class="px-3 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">60m / 15m</button>
+              </div>
+              <div class="flex justify-center gap-2 pt-1">
+                <button id="sm-timer-btn" type="button" onclick="toggleStudyTimer()" class="px-6 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold">${timerRunning ? 'Pause' : 'Start'}</button>
+                <button type="button" onclick="setTimerPreset(25, 5)" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">Reset</button>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-500/30 space-y-4">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-blue-400">Study Alarm Reminder</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Keep this tab open to get a sound &amp; popup reminder at your set time.</p>
+              <form onsubmit="saveStudyAlarm(event)" class="flex gap-2">
+                <input id="sm-alarm-time" type="time" value="${alarmTime}" required class="flex-1 px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-white dark:bg-[#0B172A] text-sm font-bold outline-none" />
+                <button type="submit" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold">Set</button>
+              </form>
+              <div class="flex items-center justify-between text-xs pt-2 border-t border-blue-900/30">
+                <span class="font-bold text-emerald-500">${alarmTime ? `Active: ${alarmTime}` : 'No alarm set'}</span>
+                ${alarmTime ? `<button type="button" onclick="clearStudyAlarm()" class="text-red-400 font-bold">Clear</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'timetable') {
+        content = `
+          <div class="space-y-4">
+            <form onsubmit="addTimetableSlot(event)" class="grid grid-cols-1 sm:grid-cols-5 gap-2 text-xs">
+              <select id="sm-tt-day" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] font-bold">
+                ${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map(d => `<option>${d}</option>`).join('')}
+              </select>
+              <input id="sm-tt-time" required placeholder="06:00 - 07:30" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <input id="sm-tt-sub" required placeholder="Subject" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <input id="sm-tt-topic" placeholder="Topic" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <button type="submit" class="py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold">+ Add Slot</button>
+            </form>
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+              ${studyTimetable.map(s => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/40 text-xs">
+                  <div>
+                    <div class="font-extrabold text-blue-400">${s.day} • ${s.time}</div>
+                    <div class="font-semibold">${s.subject} <span class="text-slate-400">— ${s.topic}</span></div>
+                  </div>
+                  <button type="button" onclick="deleteTimetableSlot(${s.id})" class="px-2.5 py-1 rounded-lg bg-red-600/20 text-red-400 font-bold">Del</button>
+                </div>
+              `).join('') || `<div class="text-center py-6 text-xs text-slate-400">No timetable slots added yet.</div>`}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'tests') {
+        content = `
+          <div class="space-y-4">
+            <form onsubmit="addTestPriority(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+              <input id="sm-test-sub" required placeholder="Test / Exam Name" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <input id="sm-test-date" type="date" value="${new Date().toISOString().slice(0, 10)}" required class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <select id="sm-test-prio" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] font-bold">
+                <option value="High">High Priority</option>
+                <option value="Medium">Medium Priority</option>
+                <option value="Low">Low Priority</option>
+              </select>
+              <button type="submit" class="py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold">+ Add Test</button>
+            </form>
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+              ${studyTests.map(t => `
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/40 text-xs">
+                  <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTestDone(${t.id})" class="w-4 h-4 accent-violet-500 rounded" />
+                    <span class="font-semibold ${t.done ? 'line-through text-slate-400' : ''}">${t.subject} <span class="text-slate-400">(${t.date})</span></span>
+                  </label>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${t.priority === 'High' ? 'bg-rose-500/20 text-rose-400' : (t.priority === 'Medium' ? 'bg-amber-500/20 text-amber-400' : 'bg-emerald-500/20 text-emerald-400')}">${t.priority}</span>
+                  <button type="button" onclick="deleteTestPriority(${t.id})" class="text-red-400 font-bold">Del</button>
+                </div>
+              `).join('') || `<div class="text-center py-6 text-xs text-slate-400">No test priorities added yet.</div>`}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'ai') {
+        const aiBtn = m => `px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${aiMode === m ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-[#0F1F38] text-slate-500 dark:text-slate-300'}`;
+        content = `
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="aiMode='explain';openStudentModeModal('ai')" class="${aiBtn('explain')}">Explain Simply</button>
+              <button type="button" onclick="aiMode='quiz';openStudentModeModal('ai')" class="${aiBtn('quiz')}">Quick Quiz</button>
+              <button type="button" onclick="aiMode='formulas';openStudentModeModal('ai')" class="${aiBtn('formulas')}">Formula Sheet</button>
+              <button type="button" onclick="aiMode='plan';openStudentModeModal('ai')" class="${aiBtn('plan')}">Revision Plan</button>
+            </div>
+            <form onsubmit="runAiStudyMode(event)" class="flex gap-2 text-xs">
+              <input id="sm-ai-prompt" required placeholder="Enter a topic (e.g. Newton's Laws, Matrices, Ohm's Law)" class="flex-1 px-3 py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold">Ask AI</button>
+            </form>
+            <div id="sm-ai-output" class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/40 text-xs text-slate-700 dark:text-slate-200 whitespace-pre-line min-h-[120px] leading-relaxed">
+              Select an AI mode above, type a topic, and click Ask AI for instant help!
+            </div>
+          </div>
+        `;
+      } else if (tab === 'timesheet') {
+        const totalMins = studyLogs.reduce((a, b) => a + (Number(b.mins) || 0), 0);
+        const totalHrs = (totalMins / 60).toFixed(1);
+        content = `
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-violet-600/15 border border-violet-500/30 flex items-center justify-between text-xs">
+              <span class="font-bold text-violet-300">Total Study Time Logged</span>
+              <span class="text-xl font-extrabold text-violet-400 tabular-nums">${totalHrs} hrs (${totalMins} mins)</span>
+            </div>
+            <form onsubmit="addStudyLog(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+              <input id="sm-log-sub" required placeholder="Subject (e.g. Maths)" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <input id="sm-log-topic" placeholder="Topic studied" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <input id="sm-log-mins" type="number" min="5" required placeholder="Minutes (e.g. 60)" class="px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <button type="submit" class="py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold">+ Log Session</button>
+            </form>
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+              ${studyLogs.map(l => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/40 text-xs">
+                  <div>
+                    <div class="font-extrabold">${l.subject} <span class="text-violet-400">• ${l.mins} min</span></div>
+                    <div class="text-slate-400">${l.topic} • ${l.date}</div>
+                  </div>
+                  <button type="button" onclick="deleteStudyLog(${l.id})" class="px-2.5 py-1 rounded-lg bg-red-600/20 text-red-400 font-bold">Del</button>
+                </div>
+              `).join('') || `<div class="text-center py-6 text-xs text-slate-400">No study sessions logged yet.</div>`}
+            </div>
+          </div>
+        `;
+      } else if (tab === 'notes') {
+        content = `
+          <div class="space-y-4">
+            <form onsubmit="addStudyNote(event)" class="space-y-2 text-xs">
+              <input id="sm-note-title" required placeholder="Note Title (e.g. Physics Formulas)" class="w-full px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] font-bold" />
+              <textarea id="sm-note-body" rows="3" required placeholder="Write your quick notes, formulas, or reminders..." class="w-full px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]"></textarea>
+              <button type="submit" class="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold">+ Save Note</button>
+            </form>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-60 overflow-y-auto">
+              ${studyNotes.map(n => `
+                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/40 text-xs space-y-1">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="font-extrabold text-blue-400 truncate">${n.title}</div>
+                    <button type="button" onclick="deleteStudyNote(${n.id})" class="text-red-400 font-bold shrink-0">✕</button>
+                  </div>
+                  <p class="text-slate-600 dark:text-slate-300 whitespace-pre-line">${n.body}</p>
+                  <div class="text-[10px] text-slate-400 pt-1">${n.date}</div>
+                </div>
+              `).join('') || `<div class="col-span-full text-center py-6 text-xs text-slate-400">No notes saved yet.</div>`}
+            </div>
+          </div>
+        `;
+      } else {
+        const done = studyTodos.filter(t => t.done).length;
+        content = `
+          <div class="space-y-4">
+            <div class="text-xs font-bold text-slate-400">Daily Study Tasks (${done}/${studyTodos.length} Done)</div>
+            <form onsubmit="addStudyTodo(event)" class="flex gap-2 text-xs">
+              <input id="sm-todo-text" required placeholder="Add a study task (e.g. Revise Chapter 4)" class="flex-1 px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38]" />
+              <button type="submit" class="px-5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold">+ Add</button>
+            </form>
+            <div class="space-y-2 max-h-60 overflow-y-auto">
+              ${studyTodos.map(t => `
+                <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/40 text-xs">
+                  <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+                    <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleStudyTodo(${t.id})" class="w-4 h-4 accent-violet-500 rounded" />
+                    <span class="font-semibold ${t.done ? 'line-through text-slate-400' : ''}">${t.text}</span>
+                  </label>
+                  <button type="button" onclick="deleteStudyTodo(${t.id})" class="text-red-400 font-bold">Del</button>
+                </div>
+              `).join('') || `<div class="text-center py-6 text-xs text-slate-400">No tasks added yet.</div>`}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-blue-100 dark:border-blue-900/60 flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-violet-500">Student Mode — All-in-One Study Hub</h3>
+            <p class="text-xs text-slate-500">Dashboard, auto-break timer, timetable, tests, AI tutor, timesheet, notes &amp; tasks.</p>
+          </div>
+          <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0F1F38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="p-6 space-y-4">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="openStudentModeModal('dashboard')" class="${tabCls('dashboard')}">Dashboard</button>
+            <button type="button" onclick="openStudentModeModal('timer')" class="${tabCls('timer')}">Timer &amp; Break</button>
+            <button type="button" onclick="openStudentModeModal('timetable')" class="${tabCls('timetable')}">Timetable</button>
+            <button type="button" onclick="openStudentModeModal('tests')" class="${tabCls('tests')}">Tests</button>
+            <button type="button" onclick="openStudentModeModal('ai')" class="${tabCls('ai')}">AI Tutor</button>
+            <button type="button" onclick="openStudentModeModal('timesheet')" class="${tabCls('timesheet')}">Timesheet</button>
+            <button type="button" onclick="openStudentModeModal('notes')" class="${tabCls('notes')}">Notes</button>
+            <button type="button" onclick="openStudentModeModal('tasks')" class="${tabCls('tasks')}">Tasks</button>
+          </div>
+          ${content}
+          <div class="pt-4 mt-2 border-t border-blue-100 dark:border-blue-900/50 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Export or share your study progress</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="downloadStudentModeReport()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i> Download
+              </button>
+              <button type="button" onclick="copyStudentModeSummary()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-[#0F1F38] hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-bold">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copy
+              </button>
+              <button type="button" onclick="shareStudentModeWhatsApp()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Share (WhatsApp)
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       updateCourseOptions();
+      updateDistrictOptions();
+      updateCommunityOptions();
+      // Yearly Auto-Update check
+      const autoYearly = localStorage.getItem('eduvista_auto_yearly') !== 'false';
+      const lastYear = localStorage.getItem('eduvista_last_sync_year') || '';
+      const currentYear = String(new Date().getFullYear());
+      if (autoYearly && localStorage.getItem('eduvista_sync_url') && lastYear !== currentYear) {
+        syncCollegesFromUrl(true);
+      }
       lucide.createIcons();
     });
   </script>
