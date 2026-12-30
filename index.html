@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EduVista — All-India College Cutoff &amp; Admissions Guide</title>
+  <title>EduVista — Tamil Nadu College Cutoff &amp; Admissions Guide</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -150,9 +150,9 @@
 
   <!-- TOP NAVIGATION BAR -->
   <header class="no-print sticky top-0 z-30 bg-white/95 dark:bg-[#081220]/95 backdrop-blur border-b border-blue-100 dark:border-blue-900/50">
-    <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-2">
-      <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="no-glow flex items-center gap-3 text-left shrink-0 focus:outline-none">
-        <div class="relative w-11 h-11 flex items-center justify-center">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-2">
+      <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="no-glow flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
+        <div class="relative w-10 h-10 flex items-center justify-center">
           <svg class="logo-ring-spin absolute inset-0 w-full h-full text-amber-400" viewBox="0 0 48 48" fill="none">
             <circle cx="24" cy="24" r="22" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4" />
           </svg>
@@ -161,40 +161,40 @@
           </div>
         </div>
         <div>
-          <div class="text-base font-extrabold tracking-tight text-blue-600 dark:text-blue-400 leading-none">EduVista</div>
-          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">All-India College Cutoff Finder</div>
+          <div class="text-sm sm:text-base font-extrabold tracking-tight text-blue-600 dark:text-blue-400 leading-none">EduVista</div>
+          <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 hidden sm:block">Tamil Nadu College Cutoff Finder</div>
         </div>
       </button>
 
-      <div class="flex items-center gap-2 overflow-x-auto py-1">
-        <button type="button" onclick="openAllCollegesModal()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-50 dark:bg-[#0F1F38] hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-bold text-blue-700 dark:text-blue-200 whitespace-nowrap">
-          <i data-lucide="building-2" class="w-4 h-4"></i> <span data-i18n="allColleges">All Colleges</span>
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 py-1">
+        <button type="button" onclick="openAllCollegesModal()" class="hidden md:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-blue-50 dark:bg-[#0F1F38] hover:bg-blue-100 dark:hover:bg-blue-900/50 text-[11px] font-bold text-blue-700 dark:text-blue-200 whitespace-nowrap">
+          <i data-lucide="building-2" class="w-3.5 h-3.5"></i> <span data-i18n="allColleges">All Colleges</span>
         </button>
-        <button type="button" onclick="openCompareModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 dark:bg-[#0F1F38] hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-bold text-indigo-700 dark:text-indigo-200 whitespace-nowrap">
-          <i data-lucide="git-compare" class="w-4 h-4"></i> Compare (<span id="nav-compare-count">0</span>)
+        <button type="button" onclick="openCompareModal()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-indigo-50 dark:bg-[#0F1F38] hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-[11px] font-bold text-indigo-700 dark:text-indigo-200 whitespace-nowrap">
+          <i data-lucide="git-compare" class="w-3.5 h-3.5"></i> Compare (<span id="nav-compare-count">0</span>)
         </button>
-        <button type="button" onclick="openScholarshipModal()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 dark:bg-[#0F1F38] hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-bold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
-          <i data-lucide="award" class="w-4 h-4"></i> Scholarships
+        <button type="button" onclick="openScholarshipModal()" class="hidden xl:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-emerald-50 dark:bg-[#0F1F38] hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
+          <i data-lucide="award" class="w-3.5 h-3.5"></i> Scholarships
         </button>
-        <button type="button" onclick="openStudentHubModal('checklist')" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cyan-50 dark:bg-[#0F1F38] hover:bg-cyan-100 dark:hover:bg-cyan-900/50 text-xs font-bold text-cyan-700 dark:text-cyan-300 whitespace-nowrap">
-          <i data-lucide="compass" class="w-4 h-4"></i> Guide &amp; Docs
+        <button type="button" onclick="openStudentHubModal('checklist')" class="hidden 2xl:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-cyan-50 dark:bg-[#0F1F38] hover:bg-cyan-100 dark:hover:bg-cyan-900/50 text-[11px] font-bold text-cyan-700 dark:text-cyan-300 whitespace-nowrap">
+          <i data-lucide="compass" class="w-3.5 h-3.5"></i> Guide &amp; Docs
         </button>
-        <button type="button" onclick="openHowToUseModal(0)" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 dark:bg-[#0F1F38] hover:bg-sky-100 dark:hover:bg-sky-900/50 text-xs font-bold text-sky-700 dark:text-sky-300 whitespace-nowrap">
-          <i data-lucide="help-circle" class="w-4 h-4"></i> How to Use
+        <button type="button" onclick="openHowToUseModal(0)" class="hidden lg:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-sky-50 dark:bg-[#0F1F38] hover:bg-sky-100 dark:hover:bg-sky-900/50 text-[11px] font-bold text-sky-700 dark:text-sky-300 whitespace-nowrap">
+          <i data-lucide="help-circle" class="w-3.5 h-3.5"></i> How to Use
         </button>
-        <button type="button" onclick="openStudentModeModal('timer')" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-extrabold whitespace-nowrap">
-          <i data-lucide="book-open-check" class="w-4 h-4"></i> Student Mode
+        <button type="button" onclick="openStudentModeModal('timer')" class="inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-[11px] font-extrabold whitespace-nowrap">
+          <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i> Student
         </button>
-        <button type="button" onclick="openCalcModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold whitespace-nowrap">
-          <i data-lucide="calculator" class="w-4 h-4"></i> <span data-i18n="calcBtn">Cutoff Calc</span>
+        <button type="button" onclick="openCalcModal()" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold whitespace-nowrap">
+          <i data-lucide="calculator" class="w-3.5 h-3.5"></i> <span data-i18n="calcBtn">Cutoff Calc</span>
         </button>
-        <button type="button" onclick="toggleLanguage()" id="lang-btn" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-[#0F1F38] text-xs font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
+        <button type="button" onclick="toggleLanguage()" id="lang-btn" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-[#0F1F38] text-[11px] font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
           தமிழ்
         </button>
-        <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold whitespace-nowrap">
-          <i data-lucide="shield-check" class="w-4 h-4"></i> Admin
+        <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-extrabold whitespace-nowrap shrink-0">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin
         </button>
-        <button type="button" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-[#0F1F38] text-amber-500" title="Toggle Theme">
+        <button type="button" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-[#0F1F38] text-amber-500 shrink-0" title="Toggle Theme">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
         </button>
@@ -206,9 +206,9 @@
   <div class="no-print overflow-hidden bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600 text-white py-2 border-b border-blue-500/40">
     <div class="marquee-track text-xs font-extrabold tracking-wide whitespace-nowrap">
       <div class="flex items-center gap-8 pr-8">
-        <span>✨ All-India College Cutoff Finder</span>
+        <span>✨ Tamil Nadu Engineering Cutoff Finder</span>
         <span>•</span>
-        <span>🧮 3-in-1 Cutoff Calculator (Eng / Med / Diploma)</span>
+        <span>🧮 TNEA Cutoff Calculator (Out of 200)</span>
         <span>•</span>
         <span>⚖️ Side-by-Side Compare (Up to 3 Colleges)</span>
         <span>•</span>
@@ -225,9 +225,9 @@
         <span>🛡️ Admin Panel (1-Click Excel Converter, Manage Links &amp; Logout)</span>
       </div>
       <div class="flex items-center gap-8 pr-8" aria-hidden="true">
-        <span>✨ All-India College Cutoff Finder</span>
+        <span>✨ Tamil Nadu Engineering Cutoff Finder</span>
         <span>•</span>
-        <span>🧮 3-in-1 Cutoff Calculator (Eng / Med / Diploma)</span>
+        <span>🧮 TNEA Cutoff Calculator (Out of 200)</span>
         <span>•</span>
         <span>⚖️ Side-by-Side Compare (Up to 3 Colleges)</span>
         <span>•</span>
@@ -252,7 +252,7 @@
     <!-- HERO SECTION -->
     <section class="text-center max-w-3xl mx-auto space-y-4">
       <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-600 dark:text-blue-300 text-xs font-bold">
-        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> All-India Cutoff &amp; Admissions Guide
+        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400"></i> Tamil Nadu Cutoff &amp; Admissions Guide
       </div>
       <h1 id="hero-title" class="hero-serif text-4xl sm:text-5xl lg:text-6xl text-slate-900 dark:text-white">
         Find Your Best <span class="text-blue-600 dark:text-blue-400 italic relative inline-block">College
@@ -262,7 +262,7 @@
         </span> Cutoff
       </h1>
       <p data-i18n="heroSub" class="text-sm text-slate-600 dark:text-slate-300 pt-2">
-        Select your State, cutoff score, and community to discover eligible Engineering, Medical, Arts &amp; Science, and Polytechnic colleges across India.
+        Select your cutoff score and community to discover eligible Tamil Nadu Engineering colleges.
       </p>
     </section>
 
@@ -272,7 +272,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Search College Name or Code (Optional)</label>
-            <input id="inp-query" type="text" oninput="handleSearch()" placeholder="e.g. PSG, CEG, Loyola, 0001..." class="w-full h-11 px-4 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none" />
+            <input id="inp-query" type="text" oninput="handleSearch()" placeholder="e.g. PSG, CEG, SSN, 0001..." class="w-full h-11 px-4 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Institution Type</label>
@@ -287,19 +287,9 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
           <div>
-            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">State / UT</label>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">State</label>
             <select id="inp-state" onchange="updateDistrictOptions(); updateCommunityOptions(); updateCourseOptions();" class="w-full h-11 px-3 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none">
-              <option value="All">All States (India)</option>
               <option value="Tamil Nadu" selected>Tamil Nadu</option>
-              <option value="Karnataka">Karnataka</option>
-              <option value="Kerala">Kerala</option>
-              <option value="Andhra Pradesh">Andhra Pradesh</option>
-              <option value="Telangana">Telangana</option>
-              <option value="Maharashtra">Maharashtra</option>
-              <option value="Delhi">Delhi</option>
-              <option value="Uttar Pradesh">Uttar Pradesh</option>
-              <option value="West Bengal">West Bengal</option>
-              <option value="Gujarat">Gujarat</option>
             </select>
           </div>
 
@@ -326,11 +316,7 @@
           <div>
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Stream</label>
             <select id="inp-stream" onchange="updateCourseOptions()" class="w-full h-11 px-3 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none">
-              <option value="All">All Streams</option>
-              <option value="Engineering">Engineering</option>
-              <option value="Medical">Medical</option>
-              <option value="Arts">Arts &amp; Science</option>
-              <option value="Polytechnic">Polytechnic</option>
+              <option value="Engineering" selected>Engineering</option>
             </select>
           </div>
 
@@ -469,54 +455,60 @@
     });
 
     const DEFAULT_COLLEGES = [
-      { code: '0001', name: 'College of Engineering, Guindy (CEG)', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt / Univ', district: 'Chennai', fee: '₹28,000 / yr', placement: '94% • Avg ₹9.8 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 197, BC: 194, MBC: 190, SC: 178, ST: 162 } },
-      { code: '2006', name: 'PSG College of Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt Aided', district: 'Coimbatore', fee: '₹55,000 / yr', placement: '95% • Avg ₹8.6 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Robotics'], cutoffs: { OC: 195, BC: 191, MBC: 186, SC: 170, ST: 155 } },
-      { code: '3011', name: 'Govt College of Engineering, Srirangam', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt', district: 'Trichy', fee: '₹12,000 / yr', placement: '78% • Avg ₹4.2 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 175, BC: 169, MBC: 164, SC: 148, ST: 132 } },
-      { code: '5008', name: 'Thiagarajar College of Engineering', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt Aided', district: 'Madurai', fee: '₹52,000 / yr', placement: '91% • Avg ₹7.2 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechatronics'], cutoffs: { OC: 192, BC: 188, MBC: 182, SC: 165, ST: 150 } },
-      { code: 'MED01', name: 'Madras Medical College (MMC)', state: 'Tamil Nadu', stream: 'Medical', type: 'Govt Medical', district: 'Chennai', fee: '₹13,600 / yr', placement: '100% Internship • Govt/Pvt', courses: ['MBBS', 'B.Pharm', 'Allied Health', 'Nursing'], cutoffs: { OC: 198, BC: 195, MBC: 192, SC: 180, ST: 165 } },
-      { code: 'MED02', name: 'Stanley Medical College', state: 'Tamil Nadu', stream: 'Medical', type: 'Govt Medical', district: 'Chennai', fee: '₹13,600 / yr', placement: '100% Internship • Govt/Pvt', courses: ['MBBS', 'MLT', 'Nursing'], cutoffs: { OC: 194, BC: 190, MBC: 186, SC: 172, ST: 158 } },
-      { code: 'ART01', name: 'Loyola College (Autonomous)', state: 'Tamil Nadu', stream: 'Arts', type: 'Govt Aided', district: 'Chennai', fee: '₹28,000 / yr', placement: '92% • Avg ₹5.8 LPA', courses: ['B.Sc CS', 'B.Com', 'BCA', 'Visual Comm', 'Economics'], cutoffs: { OC: 188, BC: 182, MBC: 176, SC: 160, ST: 145 } },
-      { code: 'ART02', name: 'PSG College of Arts & Science', state: 'Tamil Nadu', stream: 'Arts', type: 'Govt Aided', district: 'Coimbatore', fee: '₹22,000 / yr', placement: '89% • Avg ₹4.6 LPA', courses: ['B.Sc CS', 'BCA', 'B.Com', 'BBA'], cutoffs: { OC: 184, BC: 178, MBC: 172, SC: 156, ST: 140 } },
-      { code: 'PLY01', name: 'Central Polytechnic College, Taramani', state: 'Tamil Nadu', stream: 'Polytechnic', type: 'Govt Diploma', district: 'Chennai', fee: '₹6,000 / yr', placement: '80% • Avg ₹3.0 LPA', courses: ['Diploma Mechanical', 'Diploma Civil', 'Diploma EEE', 'Diploma ECE'], cutoffs: { OC: 155, BC: 148, MBC: 142, SC: 128, ST: 115 } },
-      { code: 'PLY02', name: 'Govt Polytechnic College, Trichy', state: 'Tamil Nadu', stream: 'Polytechnic', type: 'Govt Diploma', district: 'Trichy', fee: '₹6,000 / yr', placement: '76% • Avg ₹2.8 LPA', courses: ['Diploma Mechanical', 'Diploma EEE', 'Diploma Civil', 'Diploma ECE'], cutoffs: { OC: 150, BC: 142, MBC: 136, SC: 120, ST: 110 } },
-      { code: 'KA001', name: 'RV College of Engineering (RVCE)', state: 'Karnataka', stream: 'Engineering', type: 'Autonomous', district: 'Bengaluru', fee: '₹95,000 / yr', placement: '96% • Avg ₹12.4 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 192, BC: 186, MBC: 180, SC: 162, ST: 148 } },
-      { code: 'KA002', name: 'Bangalore Medical College (BMCRI)', state: 'Karnataka', stream: 'Medical', type: 'Govt Medical', district: 'Bengaluru', fee: '₹59,000 / yr', placement: '100% Internship • Govt/Pvt', courses: ['MBBS', 'Nursing', 'Allied Health'], cutoffs: { OC: 196, BC: 192, MBC: 188, SC: 174, ST: 160 } },
-      { code: 'KL001', name: 'College of Engineering Trivandrum (CET)', state: 'Kerala', stream: 'Engineering', type: 'Govt', district: 'Thiruvananthapuram', fee: '₹18,000 / yr', placement: '92% • Avg ₹7.8 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 190, BC: 184, MBC: 178, SC: 160, ST: 145 } },
-      { code: 'MH001', name: 'COEP Technological University', state: 'Maharashtra', stream: 'Engineering', type: 'Govt Univ', district: 'Pune', fee: '₹85,000 / yr', placement: '95% • Avg ₹10.5 LPA', courses: ['CSE', 'IT', 'ECE', 'Mechanical', 'Civil'], cutoffs: { OC: 195, BC: 190, MBC: 185, SC: 168, ST: 152 } },
-      { code: 'TS001', name: 'CBIT Hyderabad', state: 'Telangana', stream: 'Engineering', type: 'Autonomous', district: 'Hyderabad', fee: '₹1,40,000 / yr', placement: '91% • Avg ₹8.2 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 188, BC: 182, MBC: 176, SC: 158, ST: 142 } },
-      { code: 'AP001', name: 'Andhra University College of Engineering', state: 'Andhra Pradesh', stream: 'Engineering', type: 'Govt Univ', district: 'Visakhapatnam', fee: '₹42,000 / yr', placement: '88% • Avg ₹6.4 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 184, BC: 178, MBC: 172, SC: 154, ST: 138 } },
-      { code: 'DL001', name: 'Delhi Technological University (DTU)', state: 'Delhi', stream: 'Engineering', type: 'Govt Univ', district: 'New Delhi', fee: '₹2,10,000 / yr', placement: '96% • Avg ₹14.5 LPA', courses: ['CSE', 'IT', 'ECE', 'Mechanical', 'Civil'], cutoffs: { OC: 196, BC: 191, MBC: 186, SC: 170, ST: 155 } }
+      { code: '0001', name: 'College of Engineering, Guindy (CEG)', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt / Univ', district: 'Chennai', fee: '₹28,000 / yr', placement: '94% • Avg ₹9.8 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 197, BC: 194, MBC: 190, SC: 178, ST: 162 }, year: '2026' },
+      { code: '1211', name: 'Madras Institute of Technology (MIT)', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt / Univ', district: 'Chennai', fee: '₹28,000 / yr', placement: '94% • Avg ₹9.2 LPA', courses: ['CSE', 'IT', 'ECE', 'Robotics', 'Mechatronics'], cutoffs: { OC: 196, BC: 193, MBC: 189, SC: 176, ST: 160 }, year: '2026' },
+      { code: '2006', name: 'PSG College of Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt Aided', district: 'Coimbatore', fee: '₹55,000 / yr', placement: '95% • Avg ₹8.6 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Robotics'], cutoffs: { OC: 195, BC: 191, MBC: 186, SC: 170, ST: 155 }, year: '2026' },
+      { code: '2005', name: 'Coimbatore Institute of Technology (CIT)', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt Aided', district: 'Coimbatore', fee: '₹48,000 / yr', placement: '92% • Avg ₹7.5 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 191, BC: 187, MBC: 181, SC: 164, ST: 148 }, year: '2026' },
+      { code: '2007', name: 'Government College of Technology (GCT)', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt', district: 'Coimbatore', fee: '₹14,000 / yr', placement: '89% • Avg ₹6.8 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 189, BC: 185, MBC: 180, SC: 162, ST: 146 }, year: '2026' },
+      { code: '1315', name: 'SSN College of Engineering', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Chengalpattu', fee: '₹1,35,000 / yr', placement: '95% • Avg ₹10.4 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 193, BC: 189, MBC: 183, SC: 166, ST: 150 }, year: '2026' },
+      { code: '3011', name: 'Govt College of Engineering, Srirangam', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt', district: 'Trichy', fee: '₹12,000 / yr', placement: '78% • Avg ₹4.2 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 175, BC: 169, MBC: 164, SC: 148, ST: 132 }, year: '2026' },
+      { code: '5008', name: 'Thiagarajar College of Engineering', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt Aided', district: 'Madurai', fee: '₹52,000 / yr', placement: '91% • Avg ₹7.2 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechatronics'], cutoffs: { OC: 192, BC: 188, MBC: 182, SC: 165, ST: 150 }, year: '2026' },
+      { code: '1-451453421', name: 'Agricultural Engineering College & Research Institute', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt / Univ', district: 'Ariyalur', fee: '₹22,000 / yr', placement: '82% • Avg ₹4.8 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 174, BC: 168, MBC: 162, SC: 146, ST: 130 }, year: '2026' },
+      { code: '1-3285877', name: 'A.V.C. College of Engineering', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Mayiladuthurai', fee: '₹55,000 / yr', placement: '80% • Avg ₹4.2 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 168, BC: 162, MBC: 156, SC: 138, ST: 124 }, year: '2026' },
+      { code: '1-4285877', name: 'Mayiladuthurai Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt', district: 'Nagapattinam', fee: '₹14,000 / yr', placement: '76% • Avg ₹3.8 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 165, BC: 159, MBC: 153, SC: 136, ST: 120 }, year: '2026' },
+      { code: '1-14145641', name: 'Sona College of Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Salem', fee: '₹85,000 / yr', placement: '90% • Avg ₹6.5 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 188, BC: 184, MBC: 179, SC: 162, ST: 146 }, year: '2026' },
+      { code: '1-5146256', name: 'Bannari Amman Institute of Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Erode', fee: '₹85,000 / yr', placement: '91% • Avg ₹6.4 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 187, BC: 183, MBC: 178, SC: 160, ST: 144 }, year: '2026' },
+      { code: '1-501005591', name: 'K.S.R. Institute for Engineering and Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Namakkal', fee: '₹75,000 / yr', placement: '86% • Avg ₹5.1 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 180, BC: 175, MBC: 170, SC: 152, ST: 136 }, year: '2026' },
+      { code: '1-4165413', name: 'Jai Shriram Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Tiruppur', fee: '₹55,000 / yr', placement: '80% • Avg ₹4.3 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 170, BC: 164, MBC: 158, SC: 140, ST: 126 }, year: '2026' },
+      { code: '1-14155411', name: 'Thanthai Periyar Government Institute of Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt', district: 'Vellore', fee: '₹14,000 / yr', placement: '84% • Avg ₹5.2 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 182, BC: 177, MBC: 172, SC: 154, ST: 138 }, year: '2026' },
+      { code: '1-4234205', name: 'Kingston Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Ranipet', fee: '₹55,000 / yr', placement: '82% • Avg ₹4.4 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 166, BC: 160, MBC: 154, SC: 136, ST: 122 }, year: '2026' },
+      { code: '1-429696611', name: 'C. Abdul Hakeem College of Engineering & Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Tirupattur', fee: '₹55,000 / yr', placement: '79% • Avg ₹4.0 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 164, BC: 158, MBC: 152, SC: 134, ST: 120 }, year: '2026' },
+      { code: '1-10406098', name: 'University College of Engineering, Arni', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt / Univ', district: 'Thiruvannamalai', fee: '₹16,000 / yr', placement: '77% • Avg ₹3.9 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 169, BC: 163, MBC: 157, SC: 140, ST: 125 }, year: '2026' },
+      { code: '1-10406099', name: 'Arunai Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Thiruvannamalai', fee: '₹55,000 / yr', placement: '78% • Avg ₹4.0 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 164, BC: 158, MBC: 152, SC: 134, ST: 120 }, year: '2026' },
+      { code: '1-10406100', name: 'SKP Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Thiruvannamalai', fee: '₹55,000 / yr', placement: '77% • Avg ₹3.9 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 162, BC: 156, MBC: 150, SC: 132, ST: 118 }, year: '2026' },
+      { code: '1-10406101', name: 'Annai Teresa College of Engineering', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Thiruvannamalai', fee: '₹50,000 / yr', placement: '74% • Avg ₹3.6 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 156, BC: 150, MBC: 144, SC: 126, ST: 112 }, year: '2026' },
+      { code: '1-428224561', name: 'R.M.K. Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Thiruvallur', fee: '₹85,000 / yr', placement: '89% • Avg ₹6.2 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 186, BC: 182, MBC: 176, SC: 158, ST: 142 }, year: '2026' },
+      { code: '1-4193903', name: 'Sri Sairam Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Kanchipuram', fee: '₹85,000 / yr', placement: '88% • Avg ₹6.0 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 185, BC: 180, MBC: 175, SC: 156, ST: 140 }, year: '2026' },
+      { code: '1-17747367', name: 'University College of Engineering, Tindivanam', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt / Univ', district: 'Viluppuram', fee: '₹16,000 / yr', placement: '76% • Avg ₹3.8 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 167, BC: 161, MBC: 155, SC: 138, ST: 122 }, year: '2026' },
+      { code: '1-522882493', name: 'University College of Engineering, Panruti', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt / Univ', district: 'Cuddalore', fee: '₹16,000 / yr', placement: '78% • Avg ₹4.0 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 171, BC: 165, MBC: 159, SC: 142, ST: 126 }, year: '2026' },
+      { code: '1-435593652', name: 'Government College of Engineering, Bargur', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt', district: 'Krishnagiri', fee: '₹14,000 / yr', placement: '81% • Avg ₹4.5 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 176, BC: 170, MBC: 165, SC: 148, ST: 132 }, year: '2026' },
+      { code: '1-435593653', name: 'Government College of Engineering, Dharmapuri', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt', district: 'Dharmapuri', fee: '₹14,000 / yr', placement: '80% • Avg ₹4.4 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 174, BC: 168, MBC: 163, SC: 146, ST: 130 }, year: '2026' },
+      { code: '1-5728161', name: 'PSNA College of Engineering & Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Dindigul', fee: '₹75,000 / yr', placement: '85% • Avg ₹5.0 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 179, BC: 174, MBC: 168, SC: 150, ST: 135 }, year: '2026' },
+      { code: '1-5223354', name: 'Government College of Engineering, Nilgiris', state: 'Tamil Nadu', stream: 'Engineering', type: 'Govt', district: 'Nilgiris', fee: '₹14,000 / yr', placement: '79% • Avg ₹4.2 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 172, BC: 166, MBC: 160, SC: 143, ST: 128 }, year: '2026' },
+      { code: '1-10406102', name: 'Chendu College of Engineering & Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Thiruvannamalai', fee: '₹55,000 / yr', placement: '75% • Avg ₹3.7 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 158, BC: 152, MBC: 146, SC: 128, ST: 114 }, year: '2026' },
+      { code: '1-10406103', name: 'Sri Balaji Chockalingam Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Thiruvannamalai', fee: '₹55,000 / yr', placement: '76% • Avg ₹3.8 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 160, BC: 154, MBC: 148, SC: 130, ST: 116 }, year: '2026' },
+      { code: '1-2001001', name: 'Sri Krishna College of Engineering and Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Coimbatore', fee: '₹85,000 / yr', placement: '89% • Avg ₹6.3 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 187, BC: 183, MBC: 177, SC: 159, ST: 143 }, year: '2026' },
+      { code: '1-2001002', name: 'Kumaraguru College of Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Coimbatore', fee: '₹85,000 / yr', placement: '88% • Avg ₹6.1 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 186, BC: 182, MBC: 176, SC: 158, ST: 142 }, year: '2026' },
+      { code: '1-1001001', name: 'Rajalakshmi Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Thiruvallur', fee: '₹85,000 / yr', placement: '88% • Avg ₹6.0 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 185, BC: 180, MBC: 174, SC: 156, ST: 140 }, year: '2026' },
+      { code: '1-1001002', name: 'Saveetha Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Thiruvallur', fee: '₹85,000 / yr', placement: '85% • Avg ₹5.4 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 180, BC: 175, MBC: 169, SC: 151, ST: 135 }, year: '2026' },
+      { code: '1-3001001', name: 'Saranathan College of Engineering', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Trichy', fee: '₹75,000 / yr', placement: '84% • Avg ₹4.9 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 178, BC: 172, MBC: 166, SC: 148, ST: 133 }, year: '2026' },
+      { code: '1-5001001', name: 'Velammal College of Engineering & Technology', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Madurai', fee: '₹75,000 / yr', placement: '85% • Avg ₹5.0 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 179, BC: 174, MBC: 168, SC: 150, ST: 134 }, year: '2026' },
+      { code: '1-6001001', name: 'Kongu Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Erode', fee: '₹85,000 / yr', placement: '90% • Avg ₹6.2 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'], cutoffs: { OC: 186, BC: 182, MBC: 176, SC: 158, ST: 142 }, year: '2026' },
+      { code: '1-7001001', name: 'Shanmuganathan Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Pudukkottai', fee: '₹55,000 / yr', placement: '76% • Avg ₹3.7 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 161, BC: 155, MBC: 149, SC: 131, ST: 117 }, year: '2026' },
+      { code: '1-8001001', name: 'PRIST / Valliammai Engineering College', state: 'Tamil Nadu', stream: 'Engineering', type: 'Autonomous', district: 'Chengalpattu', fee: '₹85,000 / yr', placement: '86% • Avg ₹5.5 LPA', courses: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 182, BC: 177, MBC: 171, SC: 153, ST: 137 }, year: '2026' },
+      { code: '1-9001001', name: 'Arunachala College of Engineering for Women', state: 'Tamil Nadu', stream: 'Engineering', type: 'Private', district: 'Kanyakumari', fee: '₹55,000 / yr', placement: '79% • Avg ₹4.0 LPA', courses: ['CSE', 'ECE', 'EEE', 'Mechanical'], cutoffs: { OC: 166, BC: 160, MBC: 154, SC: 136, ST: 121 }, year: '2026' }
     ];
 
     const STATE_DISTRICTS = {
-      'Tamil Nadu': ['Ariyalur', 'Chengalpattu', 'Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri', 'Dindigul', 'Erode', 'Kallakurichi', 'Kanchipuram', 'Kanyakumari', 'Karur', 'Krishnagiri', 'Madurai', 'Mayiladuthurai', 'Nagapattinam', 'Namakkal', 'Nilgiris', 'Perambalur', 'Pudukkottai', 'Ramanathapuram', 'Ranipet', 'Salem', 'Sivagangai', 'Tenkasi', 'Thanjavur', 'Theni', 'Thiruvallur', 'Thiruvannamalai', 'Thiruvarur', 'Thoothukudi', 'Trichy', 'Tirunelveli', 'Tirupattur', 'Tiruppur', 'Vellore', 'Viluppuram', 'Virudhunagar'],
-      'Karnataka': ['Bengaluru', 'Mysuru', 'Mangaluru', 'Hubballi-Dharwad', 'Belagavi', 'Manipal'],
-      'Kerala': ['Thiruvananthapuram', 'Kochi', 'Kozhikode', 'Thrissur', 'Kottayam'],
-      'Andhra Pradesh': ['Visakhapatnam', 'Vijayawada', 'Tirupati', 'Guntur', 'Kakinada'],
-      'Telangana': ['Hyderabad', 'Warangal', 'Nizamabad', 'Khammam'],
-      'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik', 'Aurangabad'],
-      'Delhi': ['New Delhi', 'North Delhi', 'South Delhi'],
-      'Uttar Pradesh': ['Lucknow', 'Noida', 'Kanpur', 'Varanasi', 'Prayagraj'],
-      'West Bengal': ['Kolkata', 'Kharagpur', 'Durgapur', 'Siliguri'],
-      'Gujarat': ['Ahmedabad', 'Surat', 'Vadodara', 'Gandhinagar', 'Rajkot']
+      'Tamil Nadu': ['Ariyalur', 'Chengalpattu', 'Chennai', 'Coimbatore', 'Cuddalore', 'Dharmapuri', 'Dindigul', 'Erode', 'Kallakurichi', 'Kanchipuram', 'Kanyakumari', 'Karur', 'Krishnagiri', 'Madurai', 'Mayiladuthurai', 'Nagapattinam', 'Namakkal', 'Nilgiris', 'Perambalur', 'Pudukkottai', 'Ramanathapuram', 'Ranipet', 'Salem', 'Sivagangai', 'Tenkasi', 'Thanjavur', 'Theni', 'Thiruvallur', 'Thiruvannamalai', 'Thiruvarur', 'Thoothukudi', 'Trichy', 'Tirunelveli', 'Tirupattur', 'Tiruppur', 'Vellore', 'Viluppuram', 'Virudhunagar']
     };
 
     const STREAM_COURSES = {
-      All: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Robotics', 'Mechatronics', 'MBBS', 'B.Pharm', 'Allied Health', 'Nursing', 'MLT', 'B.Sc CS', 'B.Com', 'BCA', 'Visual Comm', 'Economics', 'BBA', 'Diploma Mechanical', 'Diploma Civil', 'Diploma EEE', 'Diploma ECE'],
-      Engineering: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Robotics', 'Mechatronics'],
-      Medical: ['MBBS', 'B.Pharm', 'Allied Health', 'Nursing', 'MLT'],
-      Arts: ['B.Sc CS', 'B.Com', 'BCA', 'Visual Comm', 'Economics', 'BBA'],
-      Polytechnic: ['Diploma Mechanical', 'Diploma Civil', 'Diploma EEE', 'Diploma ECE']
+      All: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Robotics', 'Mechatronics'],
+      Engineering: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'Robotics', 'Mechatronics']
     };
 
     const STATE_COMMUNITIES = {
-      All: [
-        { label: 'General (UR)', key: 'OC' },
-        { label: 'EWS', key: 'OC' },
-        { label: 'OBC-NCL', key: 'BC' },
-        { label: 'SC', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
       'Tamil Nadu': [
         { label: 'OC (Open)', key: 'OC' },
         { label: 'BC', key: 'BC' },
@@ -524,82 +516,6 @@
         { label: 'MBC / DNC', key: 'MBC' },
         { label: 'SC', key: 'SC' },
         { label: 'SCA', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
-      Karnataka: [
-        { label: 'GM (General Merit)', key: 'OC' },
-        { label: 'Category 1', key: 'MBC' },
-        { label: '2A', key: 'BC' },
-        { label: '2B', key: 'BC' },
-        { label: '3A', key: 'BC' },
-        { label: '3B', key: 'BC' },
-        { label: 'SC', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
-      Kerala: [
-        { label: 'SM (State Merit)', key: 'OC' },
-        { label: 'EZ (Ezhava)', key: 'BC' },
-        { label: 'MU (Muslim)', key: 'BC' },
-        { label: 'BH (Backward Hindu)', key: 'MBC' },
-        { label: 'LA (Latin Catholic)', key: 'MBC' },
-        { label: 'SC', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
-      'Andhra Pradesh': [
-        { label: 'OC (Open)', key: 'OC' },
-        { label: 'BC-A', key: 'BC' },
-        { label: 'BC-B', key: 'BC' },
-        { label: 'BC-C', key: 'BC' },
-        { label: 'BC-D', key: 'MBC' },
-        { label: 'BC-E', key: 'MBC' },
-        { label: 'SC', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
-      Telangana: [
-        { label: 'OC (Open)', key: 'OC' },
-        { label: 'BC-A', key: 'BC' },
-        { label: 'BC-B', key: 'BC' },
-        { label: 'BC-C', key: 'BC' },
-        { label: 'BC-D', key: 'MBC' },
-        { label: 'BC-E', key: 'MBC' },
-        { label: 'SC', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
-      Maharashtra: [
-        { label: 'OPEN (General)', key: 'OC' },
-        { label: 'EWS', key: 'OC' },
-        { label: 'OBC', key: 'BC' },
-        { label: 'SEBC', key: 'BC' },
-        { label: 'NT-B / NT-C / NT-D', key: 'MBC' },
-        { label: 'SC', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
-      Delhi: [
-        { label: 'GEN (Delhi / Outside)', key: 'OC' },
-        { label: 'EWS', key: 'OC' },
-        { label: 'OBC (NCL)', key: 'BC' },
-        { label: 'SC', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
-      'Uttar Pradesh': [
-        { label: 'OPEN (General)', key: 'OC' },
-        { label: 'EWS', key: 'OC' },
-        { label: 'OBC (NCL)', key: 'BC' },
-        { label: 'SC', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
-      'West Bengal': [
-        { label: 'General (UR)', key: 'OC' },
-        { label: 'OBC-A', key: 'BC' },
-        { label: 'OBC-B', key: 'MBC' },
-        { label: 'SC', key: 'SC' },
-        { label: 'ST', key: 'ST' }
-      ],
-      Gujarat: [
-        { label: 'General (Open)', key: 'OC' },
-        { label: 'EWS', key: 'OC' },
-        { label: 'SEBC (OBC)', key: 'BC' },
-        { label: 'SC', key: 'SC' },
         { label: 'ST', key: 'ST' }
       ]
     };
@@ -707,70 +623,41 @@
           'All Colleges Tabs: Switch separately between Engineering, Arts, Medical, and Polytechnic.',
           'Download & Share: Export as Excel (CSV), PDF, or share on WhatsApp.'
         ]
-      },
-      {
-        tag: 'Admissions Support',
-        title: 'Scholarships & Counselling Hub',
-        subtitle: 'Everything you need before counselling.',
-        items: [
-          'Scholarships & 7.5% Quota: 100% Govt School waiver, First Graduate, Pudhumai Penn, Post-Matric.',
-          'Guide & Docs: Tick off your required certificates as you get them ready.',
-          'Official Links: Open verified TNEA, Medical, TNGASA, and Polytechnic portals directly.'
-        ]
-      },
-      {
-        tag: 'Daily Companion',
-        title: 'Study Better with Student Mode',
-        subtitle: 'Click Student Mode to open your study workspace.',
-        items: [
-          'Timer & Alarm: Focus sessions with custom durations, Auto-Break, and daily alarm.',
-          'Notes & Tasks: Save quick study notes and daily checklists automatically.',
-          'Exams & Timetable: Track upcoming test dates and weekly study slots.',
-          'AI Study Helper: Get instant Explain, Quiz Me, and Revision Plan prompts.'
-        ]
-      },
-      {
-        tag: 'Everything Included',
-        title: 'All EduVista Features at a Glance',
-        subtitle: 'Available in English & தமிழ், Light & Dark mode.',
-        items: [
-          'All-India College Cutoff Finder • 3-in-1 Cutoff Calculator • Side-by-Side Compare (Up to 3)',
-          'Scholarships & 7.5% Govt Quota • Guide & Official Links • English & தமிழ் Support',
-          'Student Mode (Timer, Alarm, Notes, Tasks, Exams, Timetable, AI Helper) • Excel / PDF / WhatsApp Export'
-        ]
       }
     ];
 
-    function openHowToUseModal(idx = 0) {
-      const total = HOW_TO_USE_SLIDES.length;
-      const i = Math.max(0, Math.min(total - 1, idx));
-      const s = HOW_TO_USE_SLIDES[i];
+    function openAllCollegesModal(streamFilter = 'Engineering', districtFilter = 'All') {
+      const districts = [...new Set(colleges.map(c => (c.district || '').trim()).filter(Boolean))].sort();
+      const filtered = colleges.filter(c => {
+        const matchStream = (c.stream || 'Engineering').toLowerCase() === 'engineering';
+        const matchDist = districtFilter === 'All' || (c.district || '').trim().toLowerCase() === districtFilter.toLowerCase();
+        return matchStream && matchDist;
+      });
       document.getElementById('modal-body').innerHTML = `
-        <div class="px-6 py-4 border-b border-blue-100 dark:border-blue-900/60 flex items-center justify-between">
+        <div class="px-6 py-4 border-b border-blue-100 dark:border-blue-900/60 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 class="text-lg font-extrabold">How Students Use EduVista</h3>
-            <p class="text-xs text-slate-500">Slide ${i + 1} of ${total} • Easy Step-by-Step Guide</p>
+            <h3 class="text-lg font-extrabold">Engineering Colleges (${filtered.length})</h3>
+            <p class="text-xs text-slate-500">Tamil Nadu Engineering directory • Total loaded: ${colleges.length}</p>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">Print / PDF</button>
+            <select onchange="openAllCollegesModal('Engineering', this.value)" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-[#0F1F38] border border-blue-800/60 text-xs font-bold outline-none">
+              <option value="All" ${districtFilter === 'All' ? 'selected' : ''}>All Districts</option>
+              ${districts.map(d => `<option value="${d}" ${districtFilter.toLowerCase() === d.toLowerCase() ? 'selected' : ''}>${d}</option>`).join('')}
+            </select>
             <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0F1F38]"><i data-lucide="x" class="w-5 h-5"></i></button>
           </div>
         </div>
-        <div class="p-6 space-y-5">
-          <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-blue-950 border border-blue-500/30 p-6 sm:p-8 text-white space-y-4">
-            <span class="inline-block px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 text-[11px] font-extrabold uppercase tracking-wider">${s.tag}</span>
-            <h2 class="text-2xl sm:text-3xl font-black tracking-tight">${s.title}</h2>
-            <p class="text-xs sm:text-sm text-slate-300">${s.subtitle}</p>
-            <ul class="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-100">
-              ${s.items.map(item => `<li class="flex items-start gap-2.5"><span class="text-amber-400 font-black">•</span><span>${item}</span></li>`).join('')}
-            </ul>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <button type="button" onclick="openHowToUseModal(${i - 1})" ${i === 0 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-[#0F1F38] text-xs font-bold disabled:opacity-40">← Previous</button>
-            <div class="flex items-center gap-1.5">
-              ${HOW_TO_USE_SLIDES.map((_, dot) => `<button type="button" onclick="openHowToUseModal(${dot})" class="no-glow w-2.5 h-2.5 rounded-full ${dot === i ? 'bg-blue-500 scale-110' : 'bg-slate-600'}" title="Slide ${dot + 1}"></button>`).join('')}
-            </div>
-            <button type="button" onclick="openHowToUseModal(${i + 1})" ${i === total - 1 ? 'disabled' : ''} class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold disabled:opacity-40">Next →</button>
+        <div class="p-6 space-y-4">
+          <div class="space-y-3">
+            ${filtered.length ? filtered.map(c => `
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/50 flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="text-sm font-extrabold">${c.name} <span class="text-xs font-semibold text-blue-400">(${c.code})</span></div>
+                  <div class="text-xs text-slate-400">${c.stream} • ${c.district} • ${c.fee} • OC: ${c.cutoffs?.OC} | BC: ${c.cutoffs?.BC}</div>
+                </div>
+                <button type="button" onclick="openCollegeDetail('${c.code}')" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Details</button>
+              </div>
+            `).join('') : `<div class="py-10 text-center text-xs text-slate-400 rounded-2xl border border-dashed border-blue-800/50">No Engineering colleges found for ${districtFilter}. Upload TNEA Excel/CSV in Admin to add all colleges.</div>`}
           </div>
         </div>
       `;
@@ -778,11 +665,40 @@
       lucide.createIcons();
     }
 
+    function cleanColleges(list) {
+      if (!Array.isArray(list)) return [];
+      const seen = new Set();
+      return list
+        .filter(c => {
+          if (!c || !c.name) return false;
+          const st = String(c.state || 'Tamil Nadu').trim().toLowerCase();
+          const str = String(c.stream || 'Engineering').trim().toLowerCase();
+          if (st !== 'tamil nadu' || str !== 'engineering') return false;
+          const codeKey = String(c.code || '').trim().toLowerCase();
+          const nameKey = `${String(c.name).toLowerCase().replace(/[^a-z0-9]/g, '')}_tamilnadu`;
+          const key = codeKey || nameKey;
+          if (seen.has(key)) return false;
+          seen.add(key);
+          return true;
+        })
+        .map(c => ({ ...c, state: 'Tamil Nadu', stream: 'Engineering', year: c.year || '2026' }));
+    }
+
+    function runManualCleanup() {
+      const before = colleges.length;
+      colleges = cleanColleges(colleges);
+      try { localStorage.setItem('eduvista_colleges', JSON.stringify(colleges)); } catch (e) {}
+      updateCourseOptions();
+      updateDistrictOptions();
+      showToast(`Checked! Removed ${before - colleges.length} duplicate entries. Kept ${colleges.length} colleges.`);
+      openAdminModal();
+    }
+
     try {
       const savedColleges = localStorage.getItem('eduvista_colleges');
-      colleges = savedColleges ? JSON.parse(savedColleges) : [...DEFAULT_COLLEGES];
+      colleges = savedColleges ? cleanColleges(JSON.parse(savedColleges)) : cleanColleges([...DEFAULT_COLLEGES]);
     } catch (e) {
-      colleges = [...DEFAULT_COLLEGES];
+      colleges = cleanColleges([...DEFAULT_COLLEGES]);
     }
 
     try {
@@ -881,49 +797,52 @@
       const str = String(code);
       if (compareList.includes(str)) {
         compareList = compareList.filter(x => x !== str);
-        showToast('Removed from compare list.', 'info');
       } else {
         if (compareList.length >= 3) {
           showToast('You can compare up to 3 colleges at a time.', 'error');
           return;
         }
         compareList.push(str);
-        showToast('Added to compare list!');
       }
       updateCompareBadges();
-      handleSearch();
+      if (!document.getElementById('results-section')?.classList.contains('hidden')) {
+        handleSearch();
+      }
+    }
+
+    function parseFee(feeStr) {
+      const n = parseFloat(String(feeStr || '').replace(/[^0-9.]/g, ''));
+      return Number.isFinite(n) ? n : 999999999;
+    }
+
+    function parsePlacement(placeStr) {
+      const m = String(placeStr || '').match(/(\d+(?:\.\d+)?)\s*%/);
+      return m ? parseFloat(m[1]) : 0;
     }
 
     function handleSearch() {
-      const stateFilter = document.getElementById('inp-state')?.value || 'All';
-      const cutoff = parseFloat(document.getElementById('inp-cutoff').value) || 0;
-      const commSelect = document.getElementById('inp-community');
-      const comm = commSelect?.value || 'BC';
-      const commLabel = commSelect?.options?.[commSelect.selectedIndex]?.text || comm;
-      const stream = document.getElementById('inp-stream').value;
-      const course = document.getElementById('inp-course')?.value || 'All';
-      const district = document.getElementById('inp-district').value;
       const query = (document.getElementById('inp-query')?.value || '').trim().toLowerCase();
       const typeFilter = document.getElementById('inp-type')?.value || 'All';
+      const stateFilter = document.getElementById('inp-state')?.value || 'Tamil Nadu';
+      const cutoff = parseFloat(document.getElementById('inp-cutoff')?.value) || 0;
+      const commSelect = document.getElementById('inp-community');
+      const comm = commSelect?.value || 'BC';
+      const commLabel = commSelect?.selectedOptions?.[0]?.textContent || comm;
+      activeCommunity = comm;
+      const stream = document.getElementById('inp-stream')?.value || 'All';
+      const course = document.getElementById('inp-course')?.value || 'All';
+      const district = document.getElementById('inp-district')?.value || 'All';
       const isGovtQuota = !!document.getElementById('inp-govt-quota')?.checked;
       const sortBy = document.getElementById('res-sort')?.value || 'cutoff-desc';
-      activeCommunity = comm;
 
-      const parseFee = (s) => Number(String(s || '').replace(/[^0-9]/g, '')) || 9999999;
-      const parsePlacement = (s) => Number((String(s || '').match(/(\d+)\s*%/) || [])[1]) || 0;
-      const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
-
+      const norm = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
       const courseAliases = {
-        bsccs: ['bsccs', 'computerscience', 'bsccomputerscience', 'cs', 'comp'],
-        bcom: ['bcom', 'commerce', 'bachelorofcommerce'],
-        bca: ['bca', 'computerapplication', 'computerapplications'],
-        bba: ['bba', 'businessadministration', 'management'],
-        cse: ['cse', 'computerscience', 'cs', 'computer'],
-        ece: ['ece', 'electronics', 'communication'],
-        eee: ['eee', 'electrical'],
-        it: ['it', 'informationtechnology'],
-        mechanical: ['mechanical', 'mech'],
-        civil: ['civil']
+        cse: ['cse', 'computerscience', 'computerscienceengineering', 'computerscienceandengineering', 'btechcse', 'becse'],
+        it: ['it', 'informationtechnology', 'btechit', 'beit'],
+        ece: ['ece', 'electronicsandcommunication', 'electronicscommunication', 'beece'],
+        eee: ['eee', 'electricalandelectronics', 'electricalelectronics', 'beeee'],
+        mechanical: ['mechanical', 'mech', 'mechanicalengineering', 'bemechanical'],
+        civil: ['civil', 'civilengineering', 'becivil']
       };
 
       const matchesCourse = (collegeCourses, selectedCourse) => {
@@ -1049,47 +968,71 @@
       const userCutoff = parseFloat(document.getElementById('inp-cutoff')?.value) || 0;
       const commKeys = ['OC', 'BC', 'MBC', 'SC', 'ST'];
       const isSaved = compareList.includes(String(c.code));
+      const cutoffYear = c.year || '2026';
       document.getElementById('modal-body').innerHTML = `
         <div class="px-6 py-4 border-b border-blue-100 dark:border-blue-900/60 flex items-center justify-between">
           <div>
             <h3 class="text-lg font-extrabold">${c.name}</h3>
-            <p class="text-xs text-slate-500">Code: ${c.code} • ${c.stream} • ${c.type} • ${c.district || ''}${c.state ? `, ${c.state}` : ''}</p>
+            <p class="text-xs text-slate-500">Code: ${c.code} • ${c.stream} • ${c.type} • ${c.district || ''}${c.state ? `, ${c.state}` : ''} • Cutoff Year: <b class="text-blue-400">${cutoffYear}</b></p>
           </div>
           <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0F1F38]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="p-6 space-y-5 text-sm">
-          <div class="text-[11px] font-bold text-slate-400 uppercase">All Community Cutoffs (Your Cutoff: <span class="text-blue-400">${userCutoff}</span>)</div>
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-            ${commKeys.map(k => {
-              const req = Number(c.cutoffs?.[k] ?? 0);
-              const isEligible = req === 0 || userCutoff >= req;
-              const isActive = k === activeCommunity;
-              return `
-                <div class="p-3 rounded-xl border ${isActive ? 'bg-blue-500/15 border-blue-400' : 'bg-slate-50 dark:bg-[#0F1F38] border-blue-900/40'} text-center space-y-1">
-                  <div class="text-[10px] font-extrabold uppercase ${isActive ? 'text-blue-400' : 'text-slate-400'}">${k}</div>
-                  <div class="text-xl font-black">${req}</div>
-                  <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isEligible ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">
-                    ${isEligible ? 'Eligible' : `Needs ${req}`}
-                  </span>
-                </div>
-              `;
-            }).join('')}
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0F1F38]"><b>State / UT:</b> ${c.state || 'Tamil Nadu'}</div>
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0F1F38]"><b>District / City:</b> ${c.district || '—'}</div>
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0F1F38]"><b>Annual Fee:</b> ${c.fee}</div>
-            <div class="p-4 rounded-xl bg-slate-50 dark:bg-[#0F1F38]"><b>Placements:</b> ${c.placement}</div>
-          </div>
           <div>
-            <div class="text-xs font-bold text-slate-400 mb-2">Courses Offered</div>
-            <div class="flex flex-wrap gap-2">${(c.courses || []).map(cr => `<span class="px-3 py-1 rounded-full bg-blue-500/15 text-blue-400 text-xs font-bold">${cr}</span>`).join('')}</div>
+            <div class="text-[11px] font-bold text-slate-400 uppercase mb-2.5">All Community Cutoffs — ${cutoffYear} (Your Cutoff: <span class="text-blue-400">${userCutoff}</span>)</div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              ${commKeys.map(k => {
+                const req = Number(c.cutoffs?.[k] ?? 0);
+                const isEligible = req === 0 || userCutoff >= req;
+                const isActive = k === activeCommunity;
+                return `
+                  <div class="p-3 rounded-xl border ${isActive ? 'bg-blue-500/15 border-blue-400 shadow-sm shadow-blue-500/20' : 'bg-slate-50 dark:bg-[#0F1F38] border-blue-900/40'} text-center space-y-1">
+                    <div class="text-[10px] font-extrabold uppercase ${isActive ? 'text-blue-400' : 'text-slate-400'}">${k}</div>
+                    <div class="text-xl font-black">${req}</div>
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-extrabold ${isEligible ? 'bg-emerald-500/20 text-emerald-400' : 'bg-amber-500/20 text-amber-400'}">
+                      ${isEligible ? 'Eligible' : `Needs ${req}`}
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
           </div>
-          <div class="flex justify-end gap-2 pt-2">
-            <button type="button" onclick="toggleCompare('${c.code}');openCollegeDetail('${c.code}');" class="px-4 py-2 rounded-xl text-xs font-bold ${isSaved ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-[#0F1F38] text-slate-700 dark:text-slate-200 hover:bg-indigo-500/20'}">
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-900/40">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">State</div>
+              <div class="font-extrabold mt-0.5">${c.state || 'Tamil Nadu'}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-900/40">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">District / City</div>
+              <div class="font-extrabold mt-0.5">${c.district || '—'}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-900/40">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Cutoff Year</div>
+              <div class="font-extrabold text-blue-400 mt-0.5">${cutoffYear}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-900/40">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Annual Fee</div>
+              <div class="font-extrabold mt-0.5">${c.fee || '—'}</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-900/40">
+              <div class="text-[10px] font-bold text-slate-400 uppercase">Placements</div>
+              <div class="font-extrabold text-emerald-400 mt-0.5">${c.placement || '—'}</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold text-slate-400 uppercase mb-2">Courses Offered</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${(c.courses || []).map(cr => `<span class="px-2.5 py-1 rounded-lg bg-blue-500/15 text-blue-300 text-xs font-bold">${cr}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-end gap-2 pt-2 border-t border-blue-900/40">
+            <button type="button" onclick="toggleCompare('${c.code}');openCollegeDetail('${c.code}');" class="px-4 py-2 rounded-xl text-xs font-extrabold ${isSaved ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-200'}">
               ${isSaved ? '★ Saved' : '☆ Save'}
             </button>
-            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Download PDF</button>
+            <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold">Download PDF</button>
           </div>
         </div>
       `;
@@ -1097,34 +1040,17 @@
       lucide.createIcons();
     }
 
-    function openAllCollegesModal(streamFilter = 'All') {
-      const counts = {
-        All: colleges.length,
-        Engineering: colleges.filter(c => (c.stream || '').toLowerCase() === 'engineering').length,
-        Arts: colleges.filter(c => (c.stream || '').toLowerCase() === 'arts').length,
-        Medical: colleges.filter(c => (c.stream || '').toLowerCase() === 'medical').length,
-        Polytechnic: colleges.filter(c => (c.stream || '').toLowerCase() === 'polytechnic').length
-      };
-      const filtered = streamFilter === 'All'
-        ? colleges
-        : colleges.filter(c => (c.stream || '').toLowerCase() === streamFilter.toLowerCase());
-      const tabCls = (s) => `px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${streamFilter === s ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-[#0F1F38] text-slate-600 dark:text-slate-300 hover:bg-blue-500/20'}`;
+    function openAllCollegesModal(streamFilter = 'Engineering') {
+      const filtered = colleges.filter(c => (c.stream || 'Engineering').toLowerCase() === 'engineering');
       document.getElementById('modal-body').innerHTML = `
         <div class="px-6 py-4 border-b border-blue-100 dark:border-blue-900/60 flex items-center justify-between">
           <div>
-            <h3 class="text-lg font-extrabold">All Colleges (${filtered.length})</h3>
-            <p class="text-xs text-slate-500">Filter by Engineering, Arts &amp; Science, Medical, or Polytechnic.</p>
+            <h3 class="text-lg font-extrabold">Engineering Colleges (${filtered.length})</h3>
+            <p class="text-xs text-slate-500">Tamil Nadu Engineering directory across all districts.</p>
           </div>
           <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0F1F38]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="p-6 space-y-4">
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="openAllCollegesModal('All')" class="${tabCls('All')}">All (${counts.All})</button>
-            <button type="button" onclick="openAllCollegesModal('Engineering')" class="${tabCls('Engineering')}">Engineering (${counts.Engineering})</button>
-            <button type="button" onclick="openAllCollegesModal('Arts')" class="${tabCls('Arts')}">Arts &amp; Science (${counts.Arts})</button>
-            <button type="button" onclick="openAllCollegesModal('Medical')" class="${tabCls('Medical')}">Medical (${counts.Medical})</button>
-            <button type="button" onclick="openAllCollegesModal('Polytechnic')" class="${tabCls('Polytechnic')}">Polytechnic (${counts.Polytechnic})</button>
-          </div>
           <div class="space-y-3">
             ${filtered.length ? filtered.slice(0, 200).map(c => `
               <div class="p-4 rounded-2xl bg-slate-50 dark:bg-[#0F1F38] border border-blue-100 dark:border-blue-900/50 flex flex-wrap items-center justify-between gap-3">
@@ -1134,7 +1060,7 @@
                 </div>
                 <button type="button" onclick="openCollegeDetail('${c.code}')" class="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-bold">Details</button>
               </div>
-            `).join('') : `<div class="py-10 text-center text-xs text-slate-400 rounded-2xl border border-dashed border-blue-800/50">No ${streamFilter} colleges saved yet.</div>`}
+            `).join('') : `<div class="py-10 text-center text-xs text-slate-400 rounded-2xl border border-dashed border-blue-800/50">No Engineering colleges saved yet.</div>`}
           </div>
         </div>
       `;
@@ -1465,11 +1391,11 @@
           }
 
           if (autoImport) {
-            colleges = converted;
+            colleges = cleanColleges(converted);
             localStorage.setItem('eduvista_colleges', JSON.stringify(colleges));
             updateCourseOptions();
             updateDistrictOptions();
-            showToast(`Converted & imported ${converted.length} colleges into EduVista!`);
+            showToast(`Converted & imported ${colleges.length} valid colleges (removed duplicates & 0-cutoff rows)!`);
             openAdminModal();
           } else {
             const csvRows = [['Code', 'Name', 'State', 'Stream', 'Type', 'District', 'Fee', 'Placement', 'Courses', 'OC', 'BC', 'MBC', 'SC', 'ST']];
@@ -1523,22 +1449,10 @@
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <select id="adm-state" class="px-3.5 py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] text-xs font-bold outline-none">
-                <option value="Tamil Nadu">Tamil Nadu</option>
-                <option value="Karnataka">Karnataka</option>
-                <option value="Kerala">Kerala</option>
-                <option value="Andhra Pradesh">Andhra Pradesh</option>
-                <option value="Telangana">Telangana</option>
-                <option value="Maharashtra">Maharashtra</option>
-                <option value="Delhi">Delhi</option>
-                <option value="Uttar Pradesh">Uttar Pradesh</option>
-                <option value="West Bengal">West Bengal</option>
-                <option value="Gujarat">Gujarat</option>
+                <option value="Tamil Nadu" selected>Tamil Nadu</option>
               </select>
               <select id="adm-stream" class="px-3.5 py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] text-xs font-bold outline-none">
-                <option value="Engineering">Engineering</option>
-                <option value="Medical">Medical</option>
-                <option value="Arts">Arts &amp; Science</option>
-                <option value="Polytechnic">Polytechnic</option>
+                <option value="Engineering" selected>Engineering</option>
               </select>
               <input id="adm-district" type="text" required placeholder="District" class="px-3.5 py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] text-xs font-bold outline-none" />
             </div>
@@ -1570,6 +1484,9 @@
               </label>
               <button type="button" onclick="exportAllCollegesJSON()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">
                 <i data-lucide="file-json" class="w-3.5 h-3.5"></i> Export colleges.json (For GitHub)
+              </button>
+              <button type="button" onclick="runManualCleanup()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-extrabold">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Remove 0-Cutoff &amp; Duplicates
               </button>
             </div>
             <div class="p-3 rounded-xl bg-slate-900/60 border border-blue-500/20 text-[11px] leading-relaxed text-slate-300">
@@ -1732,14 +1649,15 @@
     }
 
     function exportAllCollegesJSON() {
-      const blob = new Blob([JSON.stringify(colleges, null, 2)], { type: 'application/json' });
+      const cleaned = cleanColleges(colleges);
+      const blob = new Blob([JSON.stringify(cleaned, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
       a.download = 'colleges.json';
       a.click();
       URL.revokeObjectURL(url);
-      showToast(`Exported colleges.json (${colleges.length} colleges)! Upload it to GitHub.`);
+      showToast(`Exported clean colleges.json (${cleaned.length} colleges with year 2026)! Upload it to GitHub.`);
     }
 
     async function loadCollegesFromGitHub() {
@@ -1748,12 +1666,12 @@
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
-            colleges = data;
+            colleges = cleanColleges(data);
             try { localStorage.setItem('eduvista_colleges', JSON.stringify(colleges)); } catch (e) {}
             updateCourseOptions();
             updateDistrictOptions();
             updateCommunityOptions();
-            showToast(`Loaded ${colleges.length} colleges from colleges.json!`);
+            showToast(`Loaded ${colleges.length} valid colleges from colleges.json!`);
           }
         }
       } catch (e) {
