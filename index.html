@@ -1039,6 +1039,7 @@
       if (!c) return;
       const userCutoff = parseFloat(document.getElementById('inp-cutoff')?.value) || 0;
       const commKeys = ['OC', 'BC', 'MBC', 'SC', 'ST'];
+      const isSaved = compareList.includes(String(c.code));
       document.getElementById('modal-body').innerHTML = `
         <div class="px-6 py-4 border-b border-blue-100 dark:border-blue-900/60 flex items-center justify-between">
           <div>
@@ -1076,6 +1077,9 @@
             <div class="flex flex-wrap gap-2">${(c.courses || []).map(cr => `<span class="px-3 py-1 rounded-full bg-blue-500/15 text-blue-400 text-xs font-bold">${cr}</span>`).join('')}</div>
           </div>
           <div class="flex justify-end gap-2 pt-2">
+            <button type="button" onclick="toggleCompare('${c.code}');openCollegeDetail('${c.code}');" class="px-4 py-2 rounded-xl text-xs font-bold ${isSaved ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-[#0F1F38] text-slate-700 dark:text-slate-200 hover:bg-indigo-500/20'}">
+              ${isSaved ? '★ Saved' : '☆ Save'}
+            </button>
             <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">Download PDF</button>
           </div>
         </div>
@@ -1224,12 +1228,18 @@
     function openCalcModal(mode = calcMode) {
       calcMode = mode;
       const tabCls = m => `px-3 py-1.5 rounded-xl text-[11px] font-extrabold ${mode === m ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-[#0F1F38] text-slate-500 dark:text-slate-300'}`;
-      const label1 = mode === 'eng' ? 'Maths (out of 100)' : (mode === 'med' ? 'Biology (out of 100)' : '10th Total Marks (out of 500)');
+      const isTotalMode = mode === 'dip' || mode === 'arts';
+      const label1 = mode === 'eng'
+        ? 'Maths (out of 100)'
+        : (mode === 'med'
+          ? 'Biology (out of 100)'
+          : (mode === 'arts' ? 'Your +2 Total Marks' : '10th Total Marks (out of 500)'));
+      const defaultVal1 = mode === 'dip' ? 420 : (mode === 'arts' ? 520 : 92);
       document.getElementById('modal-body').innerHTML = `
         <div class="px-6 py-4 border-b border-blue-100 dark:border-blue-900/60 flex items-center justify-between">
           <div>
-            <h3 class="text-lg font-extrabold">3-in-1 Cutoff Calculator</h3>
-            <p class="text-xs text-slate-500">Engineering (TNEA), Medical/Agri &amp; 10th Diploma helper.</p>
+            <h3 class="text-lg font-extrabold">4-in-1 Cutoff Calculator</h3>
+            <p class="text-xs text-slate-500">Engineering, Medical/Agri, Arts &amp; Science (Total Marks) &amp; 10th Diploma.</p>
           </div>
           <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0F1F38]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
@@ -1237,14 +1247,24 @@
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="openCalcModal('eng')" class="${tabCls('eng')}">+2 Engineering</button>
             <button type="button" onclick="openCalcModal('med')" class="${tabCls('med')}">+2 Medical / Agri</button>
+            <button type="button" onclick="openCalcModal('arts')" class="${tabCls('arts')}">+2 Arts &amp; Science</button>
             <button type="button" onclick="openCalcModal('dip')" class="${tabCls('dip')}">10th Diploma</button>
           </div>
-          <div class="grid grid-cols-1 ${mode === 'dip' ? '' : 'sm:grid-cols-3'} gap-3">
+          <div class="grid grid-cols-1 ${mode === 'dip' ? '' : (mode === 'arts' ? 'sm:grid-cols-2' : 'sm:grid-cols-3')} gap-3">
             <div>
               <label class="block text-xs font-bold mb-1">${label1}</label>
-              <input id="c-m1" type="number" value="${mode === 'dip' ? 420 : 92}" oninput="updateCalc()" class="w-full px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none" />
+              <input id="c-m1" type="number" value="${defaultVal1}" oninput="updateCalc()" class="w-full px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none" />
             </div>
-            ${mode === 'dip' ? '' : `
+            ${mode === 'arts' ? `
+              <div>
+                <label class="block text-xs font-bold mb-1">Max Total Marks</label>
+                <select id="c-max" onchange="updateCalc()" class="w-full px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none">
+                  <option value="600" selected>Out of 600 (TN +2 / 6 Subjects)</option>
+                  <option value="500">Out of 500 (CBSE / 5 Subjects)</option>
+                  <option value="400">Out of 400 (4 Core Subjects)</option>
+                </select>
+              </div>
+            ` : (isTotalMode ? '' : `
               <div>
                 <label class="block text-xs font-bold mb-1">Physics (out of 100)</label>
                 <input id="c-m2" type="number" value="88" oninput="updateCalc()" class="w-full px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none" />
@@ -1253,7 +1273,7 @@
                 <label class="block text-xs font-bold mb-1">Chemistry (out of 100)</label>
                 <input id="c-m3" type="number" value="90" oninput="updateCalc()" class="w-full px-3 py-2 rounded-xl border border-blue-200 dark:border-blue-800 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none" />
               </div>
-            `}
+            `)}
           </div>
           <div class="p-5 rounded-2xl bg-blue-600/15 border border-blue-500/30 flex items-center justify-between gap-4">
             <div>
@@ -1273,7 +1293,10 @@
       const m1 = parseFloat(document.getElementById('c-m1')?.value) || 0;
       let res = 0;
       if (calcMode === 'dip') res = Math.min(200, Math.round((m1 / 500) * 200 * 10) / 10);
-      else {
+      else if (calcMode === 'arts') {
+        const maxTotal = parseFloat(document.getElementById('c-max')?.value) || 600;
+        res = Math.min(200, Math.round((m1 / maxTotal) * 200 * 10) / 10);
+      } else {
         const m2 = parseFloat(document.getElementById('c-m2')?.value) || 0;
         const m3 = parseFloat(document.getElementById('c-m3')?.value) || 0;
         res = Math.min(200, Math.round((m1 + m2 / 2 + m3 / 2) * 10) / 10);
@@ -1284,6 +1307,7 @@
 
     function applyCalc() {
       document.getElementById('inp-cutoff').value = document.getElementById('c-result')?.textContent || '180';
+      if (calcMode === 'arts') document.getElementById('inp-stream').value = 'Arts';
       closeModal();
       handleSearch();
     }
