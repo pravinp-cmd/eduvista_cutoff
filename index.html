@@ -1535,6 +1535,9 @@
                 <i data-lucide="download" class="w-3.5 h-3.5"></i> Convert &amp; Download Clean CSV
                 <input type="file" accept=".xlsx,.xls,.csv" onchange="convertExcelToEduVista(event, false)" class="hidden" />
               </label>
+              <button type="button" onclick="exportAllCollegesJSON()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">
+                <i data-lucide="file-json" class="w-3.5 h-3.5"></i> Export colleges.json (For GitHub)
+              </button>
             </div>
             <div class="p-3 rounded-xl bg-slate-900/60 border border-blue-500/20 text-[11px] leading-relaxed text-slate-300">
               <div class="font-extrabold text-blue-300 mb-1">📋 Upload Format Note (for Admin):</div>
@@ -1695,179 +1698,33 @@
       showToast('Sample JSON downloaded!');
     }
 
-    function formatTimer(secs) {
-      const m = String(Math.floor(secs / 60)).padStart(2, '0');
-      const s = String(secs % 60).padStart(2, '0');
-      return `${m}:${s}`;
+    function exportAllCollegesJSON() {
+      const blob = new Blob([JSON.stringify(colleges, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'colleges.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported colleges.json (${colleges.length} colleges)! Upload it to GitHub.`);
     }
 
-    function toggleStudyTimer() {
-      if (timerRunning) {
-        clearInterval(timerInterval);
-        timerRunning = false;
-      } else {
-        timerRunning = true;
-        timerInterval = setInterval(() => {
-          if (timerSeconds > 0) {
-            timerSeconds--;
-            const el = document.getElementById('sm-timer-display');
-            if (el) el.textContent = formatTimer(timerSeconds);
-          } else {
-            clearInterval(timerInterval);
-            timerRunning = false;
-            showToast(timerPhase === 'focus' ? 'Focus session complete! Take a short break.' : 'Break over! Back to studying.');
-            if (autoBreakEnabled) {
-              timerPhase = timerPhase === 'focus' ? 'break' : 'focus';
-              timerSeconds = (timerPhase === 'focus' ? focusMins : breakMins) * 60;
-            }
-            const el = document.getElementById('sm-timer-display');
-            if (el) el.textContent = formatTimer(timerSeconds);
-            const btn = document.getElementById('sm-timer-btn');
-            if (btn) btn.textContent = 'Start';
+    async function loadCollegesFromGitHub() {
+      try {
+        const res = await fetch('./colleges.json', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            colleges = data;
+            try { localStorage.setItem('eduvista_colleges', JSON.stringify(colleges)); } catch (e) {}
+            updateCourseOptions();
+            updateDistrictOptions();
+            updateCommunityOptions();
+            showToast(`Loaded ${colleges.length} colleges from colleges.json!`);
           }
-        }, 1000);
-      }
-      const btn = document.getElementById('sm-timer-btn');
-      if (btn) btn.textContent = timerRunning ? 'Pause' : 'Start';
-    }
-
-    function resetStudyTimer(mins = focusMins) {
-      clearInterval(timerInterval);
-      timerRunning = false;
-      timerPhase = 'focus';
-      focusMins = mins;
-      timerSeconds = mins * 60;
-      const el = document.getElementById('sm-timer-display');
-      if (el) el.textContent = formatTimer(timerSeconds);
-      const btn = document.getElementById('sm-timer-btn');
-      if (btn) btn.textContent = 'Start';
-    }
-
-    function addStudyNote(e) {
-      e.preventDefault();
-      const inp = document.getElementById('sm-note-input');
-      const text = inp?.value.trim();
-      if (!text) return;
-      studyNotes.unshift({ id: Date.now(), text, time: new Date().toLocaleDateString() });
-      localStorage.setItem('eduvista_study_notes', JSON.stringify(studyNotes));
-      openStudentModeModal('notes');
-    }
-
-    function deleteStudyNote(id) {
-      studyNotes = studyNotes.filter(n => n.id !== id);
-      localStorage.setItem('eduvista_study_notes', JSON.stringify(studyNotes));
-      openStudentModeModal('notes');
-    }
-
-    function addStudyTodo(e) {
-      e.preventDefault();
-      const inp = document.getElementById('sm-todo-input');
-      const text = inp?.value.trim();
-      if (!text) return;
-      studyTodos.unshift({ id: Date.now(), text, done: false });
-      localStorage.setItem('eduvista_study_todos', JSON.stringify(studyTodos));
-      openStudentModeModal('tasks');
-    }
-
-    function toggleStudyTodo(id) {
-      studyTodos = studyTodos.map(t => t.id === id ? { ...t, done: !t.done } : t);
-      localStorage.setItem('eduvista_study_todos', JSON.stringify(studyTodos));
-      openStudentModeModal('tasks');
-    }
-
-    function deleteStudyTodo(id) {
-      studyTodos = studyTodos.filter(t => t.id !== id);
-      localStorage.setItem('eduvista_study_todos', JSON.stringify(studyTodos));
-      openStudentModeModal('tasks');
-    }
-
-    function updateStudyAlarm(val) {
-      alarmTime = val;
-      localStorage.setItem('eduvista_study_alarm', val);
-      showToast(val ? `Study alarm set for ${val}` : 'Study alarm cleared.');
-    }
-
-    function toggleAutoBreak(checked) {
-      autoBreakEnabled = checked;
-      showToast(checked ? 'Auto-Break enabled!' : 'Auto-Break disabled.', 'info');
-    }
-
-    function applyCustomTimer() {
-      const f = Math.max(1, parseInt(document.getElementById('sm-focus-mins')?.value, 10) || 25);
-      const b = Math.max(1, parseInt(document.getElementById('sm-break-mins')?.value, 10) || 5);
-      focusMins = f;
-      breakMins = b;
-      resetStudyTimer(f);
-      showToast(`Timer updated: ${f}m Focus / ${b}m Break`);
-    }
-
-    function logStudySession() {
-      const mins = timerPhase === 'focus' ? focusMins : breakMins;
-      studyLogs.unshift({ id: Date.now(), subject: 'Study Session', mins, date: new Date().toLocaleDateString() });
-      localStorage.setItem('eduvista_study_logs', JSON.stringify(studyLogs));
-      showToast(`Logged ${mins} mins to Study History!`);
-      openStudentModeModal('logs');
-    }
-
-    function addStudyTest(e) {
-      e.preventDefault();
-      const subject = document.getElementById('sm-test-sub')?.value.trim();
-      const date = document.getElementById('sm-test-date')?.value || new Date().toISOString().slice(0, 10);
-      const priority = document.getElementById('sm-test-prio')?.value || 'Medium';
-      if (!subject) return;
-      studyTests.unshift({ id: Date.now(), subject, date, priority, done: false });
-      localStorage.setItem('eduvista_study_tests', JSON.stringify(studyTests));
-      openStudentModeModal('tests');
-    }
-
-    function toggleStudyTest(id) {
-      studyTests = studyTests.map(t => t.id === id ? { ...t, done: !t.done } : t);
-      localStorage.setItem('eduvista_study_tests', JSON.stringify(studyTests));
-      openStudentModeModal('tests');
-    }
-
-    function deleteStudyTest(id) {
-      studyTests = studyTests.filter(t => t.id !== id);
-      localStorage.setItem('eduvista_study_tests', JSON.stringify(studyTests));
-      openStudentModeModal('tests');
-    }
-
-    function addTimetableRow(e) {
-      e.preventDefault();
-      const day = document.getElementById('sm-tt-day')?.value || 'Monday';
-      const time = document.getElementById('sm-tt-time')?.value.trim() || '18:00 - 19:00';
-      const subject = document.getElementById('sm-tt-sub')?.value.trim();
-      const topic = document.getElementById('sm-tt-topic')?.value.trim() || 'Revision';
-      if (!subject) return;
-      studyTimetable.push({ id: Date.now(), day, time, subject, topic });
-      localStorage.setItem('eduvista_study_timetable', JSON.stringify(studyTimetable));
-      openStudentModeModal('timetable');
-    }
-
-    function deleteTimetableRow(id) {
-      studyTimetable = studyTimetable.filter(r => r.id !== id);
-      localStorage.setItem('eduvista_study_timetable', JSON.stringify(studyTimetable));
-      openStudentModeModal('timetable');
-    }
-
-    function runAiStudyHelper(e) {
-      e.preventDefault();
-      const q = document.getElementById('sm-ai-input')?.value.trim();
-      const out = document.getElementById('sm-ai-output');
-      if (!q || !out) return;
-      if (aiMode === 'explain') {
-        out.innerHTML = `<div class="font-bold text-violet-300 mb-1">Simple Explanation — ${q}</div>
-          <p class="text-slate-300 leading-relaxed">Break <b>${q}</b> into 3 steps: (1) Learn the core definition &amp; formula, (2) Write down 1 solved example in your own words, and (3) Teach it aloud in 60 seconds to lock it into memory.</p>`;
-      } else if (aiMode === 'quiz') {
-        out.innerHTML = `<div class="font-bold text-emerald-300 mb-1">Quick Quiz Prompts — ${q}</div>
-          <ul class="list-disc pl-4 space-y-1 text-slate-300">
-            <li>State the main rule or definition of <b>${q}</b>.</li>
-            <li>Give one real-world application of <b>${q}</b>.</li>
-            <li>Solve a 2-mark numerical or short-answer question on <b>${q}</b> without notes.</li>
-          </ul>`;
-      } else {
-        out.innerHTML = `<div class="font-bold text-amber-300 mb-1">Revision Plan — ${q}</div>
-          <p class="text-slate-300"><b>Day 1:</b> 25m concept reading + notes • <b>Day 2:</b> 20m practice problems • <b>Day 4:</b> 15m self-test &amp; error review.</p>`;
+        }
+      } catch (e) {
+        // Fallback to localStorage / DEFAULT_COLLEGES when colleges.json is absent
       }
     }
 
@@ -2042,6 +1899,7 @@
       updateDistrictOptions();
       updateCommunityOptions();
       lucide.createIcons();
+      loadCollegesFromGitHub();
     });
   </script>
 </body>
