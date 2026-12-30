@@ -269,6 +269,22 @@
     <!-- SEARCH FORM CARD -->
     <section class="no-print glow-border-wrap">
       <form onsubmit="event.preventDefault(); handleSearch();" class="rounded-[22px] bg-white dark:bg-[#0B172A] p-5 sm:p-7 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Search College Name or Code (Optional)</label>
+            <input id="inp-query" type="text" oninput="handleSearch()" placeholder="e.g. PSG, CEG, Loyola, 0001..." class="w-full h-11 px-4 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">Institution Type</label>
+            <select id="inp-type" onchange="handleSearch()" class="w-full h-11 px-3 rounded-xl border border-blue-200 dark:border-blue-800/80 bg-slate-50 dark:bg-[#0F1F38] text-sm font-bold outline-none">
+              <option value="All">All Types</option>
+              <option value="Govt">Govt / Univ</option>
+              <option value="Aided">Govt Aided</option>
+              <option value="Autonomous">Autonomous</option>
+              <option value="Private">Private</option>
+            </select>
+          </div>
+        </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
           <div>
             <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">State / UT</label>
@@ -754,6 +770,13 @@
     }
 
     try {
+      const savedColleges = localStorage.getItem('eduvista_colleges');
+      colleges = savedColleges ? JSON.parse(savedColleges) : [...DEFAULT_COLLEGES];
+    } catch (e) {
+      colleges = [...DEFAULT_COLLEGES];
+    }
+
+    try {
       const savedLinks = localStorage.getItem('eduvista_official_links');
       officialLinks = savedLinks ? JSON.parse(savedLinks) : DEFAULT_OFFICIAL_LINKS.map(l => ({ ...l }));
     } catch (e) { officialLinks = DEFAULT_OFFICIAL_LINKS.map(l => ({ ...l })); }
@@ -871,6 +894,8 @@
       const stream = document.getElementById('inp-stream').value;
       const course = document.getElementById('inp-course')?.value || 'All';
       const district = document.getElementById('inp-district').value;
+      const query = (document.getElementById('inp-query')?.value || '').trim().toLowerCase();
+      const typeFilter = document.getElementById('inp-type')?.value || 'All';
       const isGovtQuota = !!document.getElementById('inp-govt-quota')?.checked;
       const sortBy = document.getElementById('res-sort')?.value || 'cutoff-desc';
       activeCommunity = comm;
@@ -909,16 +934,20 @@
         const colState = norm(c.state || 'Tamil Nadu');
         const colStream = norm(c.stream || 'Engineering');
         const colDist = norm(c.district || '');
+        const colType = norm(c.type || '');
         const fState = norm(stateFilter);
         const fStream = norm(stream);
         const fDist = norm(district);
+        const fType = norm(typeFilter);
 
         const matchState = stateFilter === 'All' || !colState || colState === fState || colState.includes(fState) || fState.includes(colState);
-        const matchScore = req === 0 || cutoff >= req;
+        const matchScore = req === 0 || cutoff >= (req - 3);
         const matchStream = stream === 'All' || !colStream || colStream === fStream || colStream.includes(fStream) || fStream.includes(colStream);
         const matchCourse = matchesCourse(c.courses, course);
         const matchDist = district === 'All' || !colDist || colDist === fDist || colDist.includes(fDist) || fDist.includes(colDist);
-        return matchState && matchScore && matchStream && matchCourse && matchDist;
+        const matchType = typeFilter === 'All' || colType.includes(fType);
+        const matchQuery = !query || (c.name || '').toLowerCase().includes(query) || String(c.code || '').toLowerCase().includes(query);
+        return matchState && matchScore && matchStream && matchCourse && matchDist && matchType && matchQuery;
       }).sort((a, b) => {
         if (sortBy === 'fee-asc') return parseFee(a.fee) - parseFee(b.fee);
         if (sortBy === 'placement-desc') return parsePlacement(b.placement) - parsePlacement(a.placement);
@@ -949,7 +978,13 @@
       } else {
         grid.innerHTML = currentFiltered.map(c => {
           const req = Number(c.cutoffs?.[comm] ?? 0);
-          const diff = (cutoff - req).toFixed(1);
+          const diffNum = cutoff - req;
+          const diff = (diffNum >= 0 ? '+' : '') + diffNum.toFixed(1);
+          const badge = diffNum >= 5
+            ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-500/20 text-emerald-400">SAFE</span>`
+            : (diffNum >= 0
+              ? `<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-blue-500/20 text-blue-400">TARGET</span>`
+              : `<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-500/20 text-amber-400">REACH</span>`);
           const isSaved = compareList.includes(String(c.code));
           return `
             <div class="glow-card-wrap print-card">
@@ -957,7 +992,10 @@
                 <div class="space-y-3">
                   <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
-                      <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400">${c.stream} • ${c.code}</span>
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-600 dark:text-blue-400">${c.stream} • ${c.code}</span>
+                        ${badge}
+                      </div>
                       <h3 class="text-sm font-extrabold text-slate-900 dark:text-white mt-2 leading-snug">${c.name}</h3>
                       <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${c.district || ''}${c.state ? `, ${c.state}` : ''} • ${c.type}</p>
                     </div>
@@ -982,7 +1020,7 @@
                 <div class="pt-3 border-t border-blue-100 dark:border-blue-900/50 flex items-center justify-between gap-2">
                   <div>
                     <div class="text-[10px] text-slate-400 uppercase font-bold">${comm} Cutoff</div>
-                    <div class="text-sm font-extrabold text-blue-600 dark:text-blue-400">${req} <span class="text-[10px] text-emerald-500">(+${diff})</span></div>
+                    <div class="text-sm font-extrabold text-blue-600 dark:text-blue-400">${req} <span class="text-[10px] ${diffNum >= 0 ? 'text-emerald-500' : 'text-amber-500'}">(${diff})</span></div>
                   </div>
                   <button type="button" onclick="openCollegeDetail('${c.code}')" class="no-print px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">
                     View Full Details →
