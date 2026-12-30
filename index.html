@@ -416,6 +416,10 @@
       <i data-lucide="book-open-check" class="w-5 h-5"></i>
       <span class="text-[10px] font-bold">Study</span>
     </button>
+    <button type="button" onclick="openAiModeModal()" class="no-glow flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-fuchsia-400">
+      <i data-lucide="sparkles" class="w-5 h-5"></i>
+      <span class="text-[10px] font-bold">AI</span>
+    </button>
     <button type="button" onclick="openCalcModal()" class="no-glow flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-amber-500">
       <i data-lucide="calculator" class="w-5 h-5"></i>
       <span class="text-[10px] font-bold">Cutoff</span>
@@ -435,6 +439,11 @@
 
   <!-- TOAST -->
   <div id="toast-container" class="no-print fixed bottom-20 md:bottom-5 right-5 z-50 space-y-2"></div>
+
+  <!-- FLOATING AI MODE BUTTON (Text Only) -->
+  <button type="button" onclick="openAiModeModal()" class="no-glow no-print fixed bottom-20 md:bottom-6 right-5 z-40 text-blue-500 dark:text-blue-400 hover:text-blue-300 text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition hover:scale-105 bg-transparent">
+    <i data-lucide="sparkles" class="w-4 h-4"></i> Ask AI
+  </button>
 
   <script>
     function closeModal() {
@@ -1752,6 +1761,213 @@
       }
     }
 
+    function formatTimer(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const display = document.getElementById('sm-timer-display');
+      const btn = document.getElementById('sm-timer-btn');
+      if (display) display.textContent = formatTimer(timerSeconds);
+      if (btn) btn.textContent = timerRunning ? 'Pause' : 'Start';
+    }
+
+    function toggleStudyTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        timerRunning = false;
+        updateTimerUI();
+        return;
+      }
+      timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerRunning = false;
+          if (timerPhase === 'focus') {
+            showToast('Focus session complete! Great job.');
+            if (autoBreakEnabled) {
+              timerPhase = 'break';
+              timerSeconds = breakMins * 60;
+              openStudentModeModal('timer');
+              toggleStudyTimer();
+              return;
+            }
+          } else {
+            showToast('Break finished! Ready to focus again.');
+            timerPhase = 'focus';
+            timerSeconds = focusMins * 60;
+          }
+          openStudentModeModal('timer');
+        }
+      }, 1000);
+    }
+
+    function resetStudyTimer(mins = focusMins) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRunning = false;
+      timerPhase = mins === 5 ? 'break' : 'focus';
+      timerSeconds = mins * 60;
+      updateTimerUI();
+    }
+
+    function applyCustomTimer() {
+      const f = Math.max(1, parseInt(document.getElementById('sm-focus-mins')?.value, 10) || 25);
+      const b = Math.max(1, parseInt(document.getElementById('sm-break-mins')?.value, 10) || 5);
+      focusMins = f;
+      breakMins = b;
+      timerPhase = 'focus';
+      resetStudyTimer(focusMins);
+      showToast(`Timer set: ${focusMins}m focus / ${breakMins}m break.`);
+    }
+
+    function toggleAutoBreak(checked) {
+      autoBreakEnabled = !!checked;
+      showToast(`Auto-Start Break ${autoBreakEnabled ? 'enabled' : 'disabled'}.`, 'info');
+    }
+
+    function updateStudyAlarm(val) {
+      alarmTime = val || '';
+      try { localStorage.setItem('eduvista_study_alarm', alarmTime); } catch (e) {}
+      showToast(alarmTime ? `Daily study alarm set for ${alarmTime}.` : 'Study alarm cleared.');
+    }
+
+    setInterval(() => {
+      if (!alarmTime) return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const stamp = `${now.toISOString().slice(0, 10)}_${hhmm}`;
+      if (hhmm === alarmTime && lastAlarmTriggered !== stamp) {
+        lastAlarmTriggered = stamp;
+        showToast(`Study Alarm (${alarmTime}): Time to start studying!`, 'info');
+      }
+    }, 15000);
+
+    function logStudySession() {
+      studyLogs.unshift({
+        id: Date.now(),
+        subject: timerPhase === 'focus' ? 'Focus Session' : 'Break Session',
+        mins: timerPhase === 'focus' ? focusMins : breakMins,
+        date: new Date().toLocaleDateString()
+      });
+      try { localStorage.setItem('eduvista_study_logs', JSON.stringify(studyLogs)); } catch (e) {}
+      showToast('Study session logged!');
+    }
+
+    function addStudyNote(e) {
+      e.preventDefault();
+      const inp = document.getElementById('sm-note-input');
+      const text = inp?.value.trim();
+      if (!text) return;
+      studyNotes.unshift({ id: Date.now(), text, time: new Date().toLocaleString() });
+      try { localStorage.setItem('eduvista_study_notes', JSON.stringify(studyNotes)); } catch (err) {}
+      openStudentModeModal('notes');
+    }
+
+    function deleteStudyNote(id) {
+      studyNotes = studyNotes.filter(n => n.id !== id);
+      try { localStorage.setItem('eduvista_study_notes', JSON.stringify(studyNotes)); } catch (err) {}
+      openStudentModeModal('notes');
+    }
+
+    function addStudyTodo(e) {
+      e.preventDefault();
+      const inp = document.getElementById('sm-todo-input');
+      const text = inp?.value.trim();
+      if (!text) return;
+      studyTodos.unshift({ id: Date.now(), text, done: false });
+      try { localStorage.setItem('eduvista_study_todos', JSON.stringify(studyTodos)); } catch (err) {}
+      openStudentModeModal('tasks');
+    }
+
+    function toggleStudyTodo(id) {
+      studyTodos = studyTodos.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      try { localStorage.setItem('eduvista_study_todos', JSON.stringify(studyTodos)); } catch (err) {}
+      openStudentModeModal('tasks');
+    }
+
+    function deleteStudyTodo(id) {
+      studyTodos = studyTodos.filter(t => t.id !== id);
+      try { localStorage.setItem('eduvista_study_todos', JSON.stringify(studyTodos)); } catch (err) {}
+      openStudentModeModal('tasks');
+    }
+
+    function addStudyTest(e) {
+      e.preventDefault();
+      const subject = document.getElementById('sm-test-sub')?.value.trim();
+      const date = document.getElementById('sm-test-date')?.value || new Date().toISOString().slice(0, 10);
+      const priority = document.getElementById('sm-test-prio')?.value || 'Medium';
+      if (!subject) return;
+      studyTests.unshift({ id: Date.now(), subject, date, priority, done: false });
+      try { localStorage.setItem('eduvista_study_tests', JSON.stringify(studyTests)); } catch (err) {}
+      openStudentModeModal('tests');
+    }
+
+    function toggleStudyTest(id) {
+      studyTests = studyTests.map(t => t.id === id ? { ...t, done: !t.done } : t);
+      try { localStorage.setItem('eduvista_study_tests', JSON.stringify(studyTests)); } catch (err) {}
+      openStudentModeModal('tests');
+    }
+
+    function deleteStudyTest(id) {
+      studyTests = studyTests.filter(t => t.id !== id);
+      try { localStorage.setItem('eduvista_study_tests', JSON.stringify(studyTests)); } catch (err) {}
+      openStudentModeModal('tests');
+    }
+
+    function addTimetableRow(e) {
+      e.preventDefault();
+      const day = document.getElementById('sm-tt-day')?.value || 'Monday';
+      const time = document.getElementById('sm-tt-time')?.value.trim() || '06:00 - 07:00';
+      const subject = document.getElementById('sm-tt-sub')?.value.trim();
+      const topic = document.getElementById('sm-tt-topic')?.value.trim() || 'Revision';
+      if (!subject) return;
+      studyTimetable.push({ id: Date.now(), day, time, subject, topic });
+      try { localStorage.setItem('eduvista_study_timetable', JSON.stringify(studyTimetable)); } catch (err) {}
+      openStudentModeModal('timetable');
+    }
+
+    function deleteTimetableRow(id) {
+      studyTimetable = studyTimetable.filter(item => item.id !== id);
+      try { localStorage.setItem('eduvista_study_timetable', JSON.stringify(studyTimetable)); } catch (err) {}
+      openStudentModeModal('timetable');
+    }
+
+    function runAiStudyHelper(e) {
+      e.preventDefault();
+      const topic = document.getElementById('sm-ai-input')?.value.trim();
+      const out = document.getElementById('sm-ai-output');
+      if (!topic || !out) return;
+      if (aiMode === 'quiz') {
+        out.innerHTML = `<div class="font-extrabold text-violet-300 mb-1.5">Quick Quiz — ${topic}</div>
+          <ul class="list-disc pl-4 space-y-1 text-slate-200">
+            <li>Define the core concept of <b>${topic}</b> in your own words.</li>
+            <li>What is one real-world application or example of <b>${topic}</b>?</li>
+            <li>Solve one previous-year exam question on <b>${topic}</b> without notes.</li>
+          </ul>`;
+      } else if (aiMode === 'plan') {
+        out.innerHTML = `<div class="font-extrabold text-emerald-300 mb-1.5">3-Step Revision Plan — ${topic}</div>
+          <ul class="list-disc pl-4 space-y-1 text-slate-200">
+            <li><b>Step 1 (15 min):</b> Read key formulas, definitions, and diagrams for <b>${topic}</b>.</li>
+            <li><b>Step 2 (20 min):</b> Practice 3–5 solved examples and highlight tricky steps.</li>
+            <li><b>Step 3 (10 min):</b> Write a 5-bullet summary from memory and self-check.</li>
+          </ul>`;
+      } else {
+        out.innerHTML = `<div class="font-extrabold text-blue-300 mb-1.5">Study Breakdown — ${topic}</div>
+          <p class="text-slate-200 leading-relaxed">Break <b>${topic}</b> into: (1) core definition, (2) main formula or rule, (3) one simple example, and (4) common exam mistakes to avoid. Save your key points in the <b>Notes</b> tab!</p>`;
+      }
+    }
+
     function openStudentModeModal(tab = 'timer') {
       const tabCls = t => `px-3 py-1.5 rounded-xl text-[11px] font-extrabold whitespace-nowrap ${tab === t ? 'bg-violet-600 text-white' : 'bg-slate-100 dark:bg-[#0F1F38] text-slate-500 dark:text-slate-300'}`;
       let content = '';
@@ -1925,6 +2141,184 @@
       lucide.createIcons();
       loadCollegesFromGitHub();
     });
+
+    // =========================================================
+    // POWERFUL AI MODE (Gemini 3 Flash + Google Search Grounding)
+    // =========================================================
+    let aiChatHistory = [];
+    let aiContextEnabled = true;
+    let aiWebSearchEnabled = true;
+
+    function formatAiText(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function openAiModeModal() {
+      const stateVal = document.getElementById('inp-state')?.value || 'Tamil Nadu';
+      const cutoffVal = document.getElementById('inp-cutoff')?.value || '182';
+      const commVal = document.getElementById('inp-community')?.value || 'BC';
+      const streamVal = document.getElementById('inp-stream')?.value || 'All';
+
+      const quickPrompts = [
+        `Best ${streamVal === 'All' ? 'Engineering' : streamVal} colleges for cutoff ${cutoffVal} (${commVal}) in ${stateVal}`,
+        'Explain 7.5% Govt School Quota & scholarships',
+        'Create a 7-day study & revision plan for +2 exams',
+        'Compare CEG Guindy vs PSG Tech vs SSN'
+      ];
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="px-6 py-4 border-b border-blue-100 dark:border-blue-900/60 flex items-center justify-between bg-gradient-to-r from-fuchsia-950/50 via-[#0B172A] to-indigo-950/50">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-fuchsia-600/30">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="text-lg font-extrabold text-white">EduVista AI Mode</h3>
+              <p class="text-xs text-fuchsia-300">Powered by Gemini • Context-Aware &amp; Live Web Search</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="aiChatHistory=[];openAiModeModal();" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">Clear Chat</button>
+            <button type="button" onclick="closeModal()" class="p-2 rounded-xl hover:bg-blue-50 dark:hover:bg-[#0F1F38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+        </div>
+        <div class="p-5 space-y-4">
+          <!-- Context & Grounding Toggles -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F1F38] border border-fuchsia-500/30 text-slate-200 cursor-pointer">
+                <input type="checkbox" ${aiContextEnabled ? 'checked' : ''} onchange="aiContextEnabled=this.checked" class="accent-fuchsia-500" />
+                <span>Use My Filters (${stateVal}, ${cutoffVal}, ${commVal})</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#0F1F38] border border-blue-500/30 text-slate-200 cursor-pointer">
+                <input type="checkbox" ${aiWebSearchEnabled ? 'checked' : ''} onchange="aiWebSearchEnabled=this.checked" class="accent-blue-500" />
+                <span>Live Google Search</span>
+              </label>
+            </div>
+            <span class="text-[11px] text-slate-400">Loaded Colleges: <b class="text-blue-400">${colleges.length}</b></span>
+          </div>
+
+          <!-- Quick Prompts -->
+          <div class="flex flex-wrap gap-2">
+            ${quickPrompts.map(q => `<button type="button" onclick="sendAiPrompt('${q.replace(/'/g, "\\'")}')" class="px-3 py-1.5 rounded-full bg-fuchsia-500/15 hover:bg-fuchsia-500/25 border border-fuchsia-500/30 text-fuchsia-200 text-[11px] font-bold transition">${q}</button>`).join('')}
+          </div>
+
+          <!-- Chat Feed -->
+          <div id="ai-chat-feed" class="h-72 sm:h-80 overflow-y-auto space-y-3 p-4 rounded-2xl bg-[#07101E] border border-blue-900/60">
+            ${aiChatHistory.length ? aiChatHistory.map(m => renderAiMessage(m)).join('') : `
+              <div class="h-full flex flex-col items-center justify-center text-center text-slate-400 space-y-2 px-4">
+                <i data-lucide="bot" class="w-10 h-10 text-fuchsia-400"></i>
+                <div class="text-sm font-bold text-slate-200">Ask EduVista AI Anything</div>
+                <p class="text-xs max-w-md">Get instant college recommendations, cutoff predictions, scholarship guidance, career comparisons, or exam study plans.</p>
+              </div>
+            `}
+          </div>
+
+          <!-- Input Bar -->
+          <form onsubmit="handleAiSubmit(event)" class="flex gap-2">
+            <input id="ai-prompt-input" type="text" required placeholder="Ask about colleges, cutoffs, courses, scholarships, or study help..." class="flex-1 h-11 px-4 rounded-xl border border-fuchsia-500/40 bg-[#0F1F38] text-sm font-semibold text-white outline-none focus:border-fuchsia-400" />
+            <button id="ai-send-btn" type="submit" class="px-6 h-11 rounded-xl bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 text-white text-xs font-extrabold flex items-center gap-1.5 shrink-0">
+              <i data-lucide="send" class="w-4 h-4"></i> Ask AI
+            </button>
+          </form>
+        </div>
+      `;
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      lucide.createIcons();
+      const feed = document.getElementById('ai-chat-feed');
+      if (feed) feed.scrollTop = feed.scrollHeight;
+    }
+
+    function renderAiMessage(m) {
+      if (m.role === 'user') {
+        return `<div class="flex justify-end"><div class="max-w-[85%] px-4 py-2.5 rounded-2xl rounded-br-sm bg-blue-600 text-white text-xs font-semibold leading-relaxed">${formatAiText(m.text)}</div></div>`;
+      }
+      const sourcesHtml = m.sources && m.sources.length
+        ? `<div class="mt-2 pt-2 border-t border-slate-700/60 flex flex-wrap gap-1.5">${m.sources.slice(0, 4).map(s => `<a href="${s.uri}" target="_blank" rel="noopener" class="text-[10px] px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 hover:underline truncate max-w-[200px]">🔗 ${s.title}</a>`).join('')}</div>`
+        : '';
+      return `<div class="flex justify-start"><div class="max-w-[90%] px-4 py-3 rounded-2xl rounded-bl-sm bg-[#0F1F38] border border-fuchsia-500/30 text-slate-200 text-xs leading-relaxed">${formatAiText(m.text)}${sourcesHtml}</div></div>`;
+    }
+
+    function sendAiPrompt(text) {
+      const inp = document.getElementById('ai-prompt-input');
+      if (inp) inp.value = text;
+      handleAiSubmit(new Event('submit'));
+    }
+
+    async function handleAiSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('ai-prompt-input');
+      const btn = document.getElementById('ai-send-btn');
+      const feed = document.getElementById('ai-chat-feed');
+      const userQuery = (inp?.value || '').trim();
+      if (!userQuery) return;
+
+      aiChatHistory.push({ role: 'user', text: userQuery });
+      if (inp) inp.value = '';
+      if (btn) btn.disabled = true;
+      if (feed) {
+        feed.innerHTML = aiChatHistory.map(m => renderAiMessage(m)).join('') +
+          `<div id="ai-loading" class="flex justify-start"><div class="px-4 py-2.5 rounded-2xl bg-[#0F1F38] border border-fuchsia-500/20 text-fuchsia-300 text-xs font-bold animate-pulse">✨ Thinking...</div></div>`;
+        feed.scrollTop = feed.scrollHeight;
+      }
+
+      const stateVal = document.getElementById('inp-state')?.value || 'Tamil Nadu';
+      const cutoffVal = document.getElementById('inp-cutoff')?.value || '182';
+      const commVal = document.getElementById('inp-community')?.value || 'BC';
+      const streamVal = document.getElementById('inp-stream')?.value || 'All';
+
+      const sampleTop = colleges.slice(0, 12).map(c => `${c.name} (${c.stream}, ${c.district || c.state}, OC:${c.cutoffs?.OC ?? 0}, BC:${c.cutoffs?.BC ?? 0}, Fee:${c.fee})`).join('; ');
+      const systemPrompt = `You are EduVista AI, an expert Indian college admissions counselor, cutoff advisor, and study coach. Keep answers clear, structured with short bullet points, and encouraging. ${aiContextEnabled ? `Student's current profile -> State: ${stateVal}, Cutoff: ${cutoffVal}/200, Community: ${commVal}, Stream: ${streamVal}. Loaded database has ${colleges.length} colleges (examples: ${sampleTop}).` : ''}`;
+
+      try {
+        const apiKey = "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ parts: [{ text: userQuery }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] }
+        };
+        if (aiWebSearchEnabled) {
+          payload.tools = [{ "google_search": {} }];
+        }
+
+        let response;
+        let delay = 1000;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (response.status !== 429) break;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+
+        const result = await response.json();
+        const candidate = result.candidates?.[0];
+        const text = candidate?.content?.parts?.[0]?.text || 'Sorry, I could not generate a response right now. Please try again.';
+        let sources = [];
+        const attributions = candidate?.groundingMetadata?.groundingAttributions || [];
+        sources = attributions
+          .map(a => ({ uri: a.web?.uri, title: a.web?.title }))
+          .filter(s => s.uri && s.title);
+
+        aiChatHistory.push({ role: 'model', text, sources });
+      } catch (err) {
+        aiChatHistory.push({ role: 'model', text: 'Unable to reach AI right now. Please check your connection and try again.', sources: [] });
+      } finally {
+        if (btn) btn.disabled = false;
+        if (feed) {
+          feed.innerHTML = aiChatHistory.map(m => renderAiMessage(m)).join('');
+          feed.scrollTop = feed.scrollHeight;
+        }
+      }
+    }
   </script>
 </body>
 </html>
